@@ -17,3 +17,15 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 
 ## Tarea 2
 - **Tests añadidos al plan:** sentido elegido, p-valor duplicado y limitado a 1, empates, media y desviación del spread, vida media infinita si el spread oscila, y Benjamini-Hochberg escalonado o sin pares.
+- **Detector probado con series fabricadas:** detecta 100 de 100 pares que cointegran y da 6 falsos positivos en 100 pares sin relación. El plan exige al menos 90 y como mucho 12.
+
+## Tarea 3
+- **Fechas del periodo:** si el inicio cae en día sin bolsa, se empieza el siguiente día con precios. El final está incluido.
+- **Falta de historia:** si no hay 504 días antes del periodo, el programa se detiene con un error; no acorta la formación.
+- **Límites de los filtros:** p debe ser estrictamente menor que 0,05; en beta y vida media, los extremos (1/3 y 3; 5 y 63 días) son válidos.
+- **Máximo de 2 pares por acción:** cuenta igual si la acción es `y` o `x`. Si un par no cabe, se salta y se prueba el siguiente de la lista.
+- **Empates en p-valor:** por nombre de `y` y después de `x`.
+- **Historia incompleta:** una acción a la que le falte un precio en la formación no se prueba en esa ventana. Como `load_prices` rellena hacia delante, una acción que dejara de cotizar parecería completa. Hoy no hay ninguna (`stale_from` está vacío); revisarlo si se vuelven a descargar los datos.
+- **Recuentos:** `tested`, `below_p` y `fdr_survivors` se calculan sobre todos los pares probados, antes de filtrar por beta, vida media o máximo de pares.
+- **Tests añadidos al plan:** límites de fechas, mínimo exacto de 21 días, beta baja, vida media corta, máximo de 10 pares, empates, recuentos, un par fabricado que debe encontrar y ventana sin acciones válidas.
+- **Comprobación con datos reales, solo desarrollo (2026-12-23).** Cifras provisionales, no salen de `results/` y no deben citarse en el informe. Hay 16 ventanas, la última de 122 días, con 270 pares probados en cada una. Pasan p < 0,05 entre 8 y 27 pares por ventana, 15,9 de media; por azar cabría esperar hasta unos 13,5. Solo 12 superan Benjamini-Hochberg en total, y en 10 ventanas ninguno. Se eligen entre 7 y 10 pares por ventana. No se ha cambiado ningún parámetro por esto. La reserva no se ha mirado.

@@ -191,7 +191,7 @@ def test_benjamini_hochberg():
 - `choose_pairs(fits: list[PairFit], cfg) -> list[PairFit]`
 - `select_pairs(formation: pd.DataFrame, sectors: dict[str, list[str]], cfg) -> Selection`
 
-- [ ] **Step 1: Tests que fallan**
+- [x] **Step 1: Tests que fallan**
 
 ```python
 def test_windows_do_not_overlap():
@@ -224,10 +224,10 @@ def test_only_same_sector_and_complete_history():
     assert result.tested == 1
 ```
 
-- [ ] **Step 2:** `uv run pytest tests/test_windows.py tests/test_selection.py` → FAIL.
-- [ ] **Step 3:** Implementar. La última ventana se recorta al final del periodo y se descarta si tiene menos de `min_trading_days`. `below_p` cuenta p < `p_max` antes de los demás filtros; `fdr_survivors`, sobre todos los probados.
-- [ ] **Step 4:** Repetir → PASS.
-- [ ] **Step 5:** Commit `feat: add walk-forward windows and pair selection`.
+- [x] **Step 2:** `uv run pytest tests/test_windows.py tests/test_selection.py` → FAIL.
+- [x] **Step 3:** Implementar. La última ventana se recorta al final del periodo y se descarta si tiene menos de `min_trading_days`. `below_p` cuenta p < `p_max` antes de los demás filtros; `fdr_survivors`, sobre todos los probados.
+- [x] **Step 4:** Repetir → PASS.
+- [x] **Step 5:** Commit `feat: add walk-forward windows and pair selection`.
 
 ### Task 4: Señales y contabilidad
 
