@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass
 
 SECTORS: dict[str, list[str]] = {
     "energy": "XOM CVX COP EOG SLB HAL OXY VLO DVN APA".split(),
-    "banks": "JPM BAC WFC C GS MS USB PNC TFC BK".split(),
+    "banks": "JPM BAC WFC C GS MS USB PNC TFC BNY".split(),
     "staples": "KO PEP PG CL KMB GIS MO PM WMT COST".split(),
     "utilities": "NEE DUK SO AEP D EXC XEL ED PEG WEC".split(),
     "health": "JNJ PFE MRK LLY BMY AMGN GILD ABT MDT UNH".split(),

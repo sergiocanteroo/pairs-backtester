@@ -110,8 +110,8 @@ def test_stale_ticker_is_reported():
 - [x] **Step 3:** `uv run pytest` → FAIL por importación.
 - [x] **Step 4:** Implementar. `validate_prices` ordena fechas, exige que sean únicas y rellena solo hacia delante. Una columna totalmente vacía cuenta como ausente. `fetch_prices` usa `yf.download(..., auto_adjust=True)`, valida antes de escribir y reintenta hasta 3 veces solo lo que falte. `end` de yfinance es exclusivo: pasar 2026-12-01. `large_moves` lista variaciones diarias de más del 50 %.
 - [x] **Step 5:** `uv run pytest` → PASS; `uv run ruff check .` → sin avisos.
-- [ ] **Step 6:** Añadir en `cli.py` el comando `pairs fetch` y ejecutarlo una vez. Guarda `data/prices.parquet` y `results/data_quality.json`, con informe de calidad, huella y versión de yfinance. Si un ticker ya no existe, no sustituirlo por cuenta propia: llevarlo al punto de control.
-- [ ] **Step 7:** Commit `feat: add config and validated price data`.
+- [x] **Step 6:** Añadir en `cli.py` el comando `pairs fetch` y ejecutarlo una vez. Guarda `data/prices.parquet` y `results/data_quality.json`, con informe de calidad, huella y versión de yfinance. Si un ticker ya no existe, no sustituirlo por cuenta propia: llevarlo al punto de control.
+- [x] **Step 7:** Commit `feat: add config and validated price data`.
 
 **Punto de control A.** Enseñar a Sergio las fechas, huecos y movimientos extraños. Pregunta que debe poder responder: *¿por qué una lista elegida hoy favorece a la estrategia?*
 

@@ -37,11 +37,13 @@ Elección propuesta por Claude; la confirma Sergio al aprobar este documento.
 | Sector | Tickers |
 |---|---|
 | energy | XOM CVX COP EOG SLB HAL OXY VLO DVN APA |
-| banks | JPM BAC WFC C GS MS USB PNC TFC BK |
+| banks | JPM BAC WFC C GS MS USB PNC TFC BNY |
 | staples | KO PEP PG CL KMB GIS MO PM WMT COST |
 | utilities | NEE DUK SO AEP D EXC XEL ED PEG WEC |
 | health | JNJ PFE MRK LLY BMY AMGN GILD ABT MDT UNH |
 | industrials | CAT DE EMR ITW PH ETN UPS FDX UNP CSX |
+
+`BNY` es Bank of New York Mellon, que cotizaba como `BK` hasta el 2026-05-21. Cambio de nombre aprobado por Sergio el 2026-12-23.
 
 ## Dos periodos separados
 | Periodo | Operativa | Uso |

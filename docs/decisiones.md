@@ -2,8 +2,8 @@
 
 Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 
-## Pendiente de Sergio
-- **BK (2026-12-23).** Yahoo ya no sirve `BK`: Bank of New York Mellon cotiza como `BNY` desde el 2026-05-21. Es la misma empresa y `BNY` trae la historia desde el 2008-06-02. Cambiar la lista del diseño requiere su aprobación. Hasta entonces, `pairs fetch` falla y no guarda nada.
+## Aprobado por Sergio
+- **BK pasa a BNY (2026-12-23).** Bank of New York Mellon cotiza como `BNY` desde el 2026-05-21 y Yahoo ya no sirve `BK`. Es la misma empresa, con historia desde el 2008-06-02. Se cambia en el diseño y en `config.py`.
 
 ## Tarea 1
 - **Se guardan los precios sin rellenar.** `fetch_prices` valida y guarda los datos tal como llegan; `load_prices` valida y rellena hacia delante al leer. Así los huecos siguen siendo visibles.
@@ -13,3 +13,4 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **La huella de la configuración** incluye también `SPY` y las fechas de descarga.
 - **Tests añadidos al plan:** reintentos, descarga vacía o parcial, orden de fechas y comando `pairs fetch`. Usan un Yahoo simulado, sin internet.
 - **Rama:** `main` contiene los archivos entregados; el código va en `build-backtester`.
+- **No repetir `pairs fetch` sin motivo.** Dos descargas del mismo día difieren hasta 1,3e-6 en términos relativos, así que cambia la huella de los datos. `data/prices.parquet` no está en git: conviene guardar una copia, porque el cerrojo de la reserva depende de ese archivo exacto.
