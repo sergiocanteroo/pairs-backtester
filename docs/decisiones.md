@@ -14,3 +14,6 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **Tests añadidos al plan:** reintentos, descarga vacía o parcial, orden de fechas y comando `pairs fetch`. Usan un Yahoo simulado, sin internet.
 - **Rama:** `main` contiene los archivos entregados; el código va en `build-backtester`.
 - **No repetir `pairs fetch` sin motivo.** Dos descargas del mismo día difieren hasta 1,3e-6 en términos relativos, así que cambia la huella de los datos. `data/prices.parquet` no está en git: conviene guardar una copia, porque el cerrojo de la reserva depende de ese archivo exacto.
+
+## Tarea 2
+- **Tests añadidos al plan:** sentido elegido, p-valor duplicado y limitado a 1, empates, media y desviación del spread, vida media infinita si el spread oscila, y Benjamini-Hochberg escalonado o sin pares.

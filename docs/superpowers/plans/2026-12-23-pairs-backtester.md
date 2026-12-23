@@ -127,7 +127,7 @@ def test_stale_ticker_is_reported():
 - `benjamini_hochberg(p: np.ndarray, q: float) -> np.ndarray` (booleanos en el orden original)
 - En `tests/synthetic.py`: `make_pair(n, beta, phi, seed) -> tuple[np.ndarray, np.ndarray]`
 
-- [ ] **Step 1:** Crear `make_pair`. El orden de los sorteos fija los resultados esperados:
+- [x] **Step 1:** Crear `make_pair`. El orden de los sorteos fija los resultados esperados:
 
 ```python
 def make_pair(n, beta, phi, seed):
@@ -140,7 +140,7 @@ def make_pair(n, beta, phi, seed):
     return np.exp(0.5 + beta * log_x + spread), np.exp(log_x)
 ```
 
-- [ ] **Step 2: Tests que fallan**
+- [x] **Step 2: Tests que fallan**
 
 ```python
 def test_fit_recovers_beta():
@@ -174,10 +174,10 @@ def test_benjamini_hochberg():
     assert not benjamini_hochberg(np.array([.2, .3]), .10).any()
 ```
 
-- [ ] **Step 3:** `uv run pytest tests/test_cointegration.py` → FAIL.
-- [ ] **Step 4:** Implementar. Usar `statsmodels.tsa.stattools.coint(..., maxlag=10, autolag="aic")` en ambos sentidos. Desviación con `ddof=0`. Vida media: pendiente k de Δs sobre s anterior con constante; `-ln(2)/ln(1+k)` si −1 < k < 0, infinito en otro caso, incluida varianza 0.
-- [ ] **Step 5:** Repetir → PASS.
-- [ ] **Step 6:** Commit `feat: add cointegration statistics`.
+- [x] **Step 3:** `uv run pytest tests/test_cointegration.py` → FAIL.
+- [x] **Step 4:** Implementar. Usar `statsmodels.tsa.stattools.coint(..., maxlag=10, autolag="aic")` en ambos sentidos. Desviación con `ddof=0`. Vida media: pendiente k de Δs sobre s anterior con constante; `-ln(2)/ln(1+k)` si −1 < k < 0, infinito en otro caso, incluida varianza 0.
+- [x] **Step 5:** Repetir → PASS.
+- [x] **Step 6:** Commit `feat: add cointegration statistics`.
 
 ### Task 3: Ventanas y selección
 
