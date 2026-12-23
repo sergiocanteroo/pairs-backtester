@@ -296,7 +296,7 @@ def test_open_position_closed_on_last_day():
 - `sharpe(returns: np.ndarray) -> float | None`
 - `summarize(result: BacktestResult, benchmark: pd.Series) -> dict`: `annual_return, annual_vol, sharpe, max_drawdown, trades, win_rate, mean_holding_days, market_beta`
 
-- [ ] **Step 1: Tests que fallan**
+- [x] **Step 1: Tests que fallan**
 
 ```python
 def test_empty_slots_stay_in_cash():
@@ -317,10 +317,10 @@ def test_max_drawdown_includes_starting_capital():
     assert max_drawdown(np.array([-.10, .05])) == pytest.approx(-.10)
 ```
 
-- [ ] **Step 2: Prueba de futuro.** Fixture: 4 pares de `make_pair(882, 1, .9, seed)` en un sector, índice laborable, 3 ventanas. Calcular el resultado base; multiplicar todos los precios posteriores al día 700 por ruido lognormal (sigma 0,2, semilla 7); repetir la selección y el backtest. `returns.iloc[:700-504+1]` debe ser idéntico y las selecciones de las dos primeras ventanas también. Comprobar además que el resultado posterior sí cambia, para que el test no pase por inactividad.
-- [ ] **Step 3:** `uv run pytest tests/test_portfolio.py tests/test_metrics.py` → FAIL.
-- [ ] **Step 4:** Implementar, añadiendo `max_drawdown(returns: np.ndarray) -> float`. El capital de cada ventana parte del final de la anterior. Rentabilidad anual compuesta con base 252. Métricas de operaciones `None` si no hay ninguna.
-- [ ] **Step 5:** `uv run pytest` → PASS. Commit `feat: add walk-forward portfolio and metrics`.
+- [x] **Step 2: Prueba de futuro.** Fixture: 4 pares de `make_pair(882, 1, .9, seed)` en un sector, índice laborable, 3 ventanas. Calcular el resultado base; multiplicar todos los precios posteriores al día 700 por ruido lognormal (sigma 0,2, semilla 7); repetir la selección y el backtest. `returns.iloc[:700-504+1]` debe ser idéntico y las selecciones de las dos primeras ventanas también. Comprobar además que el resultado posterior sí cambia, para que el test no pase por inactividad.
+- [x] **Step 3:** `uv run pytest tests/test_portfolio.py tests/test_metrics.py` → FAIL.
+- [x] **Step 4:** Implementar, añadiendo `max_drawdown(returns: np.ndarray) -> float`. El capital de cada ventana parte del final de la anterior. Rentabilidad anual compuesta con base 252. Métricas de operaciones `None` si no hay ninguna.
+- [x] **Step 5:** `uv run pytest` → PASS. Commit `feat: add walk-forward portfolio and metrics`.
 
 ### Task 6: Validación, comandos y desarrollo
 

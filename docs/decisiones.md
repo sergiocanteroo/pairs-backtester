@@ -40,7 +40,17 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **Tests añadidos al plan:** límites exactos, stop sin posición, corto con patas desiguales calculado a mano, señal demasiado tardía, beneficio separado por operación, parámetros congelados y desviación 0.
 - **Control sintético:** con 200 pares fabricados para cointegrar y coste 5, el beneficio medio es 0,0245 por unidad de capital (el plan exige más de 0,015). Con series sin relación y coste 0, t = -0,20 en los 94 casos con beta positiva (el plan exige menos de 2 en valor absoluto).
 
+## Tarea 5
+- **`benchmark` en `summarize`** son los precios de `SPY`, no sus rentabilidades. Deben incluir el día anterior al primero operado.
+- **Días medios en posición:** sesiones de bolsa entre la entrada y la salida, no días naturales.
+- **Operación ganadora:** beneficio neto mayor que 0; un empate no cuenta como ganada.
+- **`pnl` en la tabla de operaciones** es por unidad de capital del hueco. Su efecto en la cartera es una décima parte.
+- **Caída máxima** en negativo (-0,10 es una caída del 10 %).
+- **Más pares que huecos** es un error; no se recorta en silencio.
+- **Tests añadidos al plan:** capital encadenado entre ventanas, tabla de operaciones frente al motor, ventana sin pares, cartera que nunca opera, resumen completo calculado con cifras conocidas y exceso de pares.
+- **Prueba de futuro comprobada:** se modificó a propósito la selección para que viera también los días operados y la prueba falló, como debe. El cambio se deshizo.
+
 ## Estado al cerrar la sesión (2026-12-23)
-- **Hecho:** Tareas 1 a 4, en la rama `build-backtester`. Punto de control A aprobado por Sergio. Pasan los 55 tests y `ruff` no da avisos.
-- **Siguiente:** Tarea 5 (cartera y métricas), sin empezar. El próximo punto de control es el B, tras la Tarea 6.
+- **Hecho:** Tareas 1 a 5, en la rama `build-backtester`. Punto de control A aprobado por Sergio. Pasan los 68 tests y `ruff` no da avisos.
+- **Siguiente:** Tarea 6 (validación, comandos y desarrollo), sin empezar. Al terminarla se para en el punto de control B.
 - **Dudas abiertas para Sergio:** ninguna.
