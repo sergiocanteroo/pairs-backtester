@@ -1,6 +1,6 @@
 # Diseño: backtester de pares cointegrados
 
-Fecha: 2026-12-23 · Estado: pendiente de la aprobación de Sergio
+Fecha: 2026-12-23 · Estado: aprobado por Sergio
 
 ## Para qué
 Responder a una pregunta: **¿elegir pares por cointegración aporta algo, después de costes y en años no usados para diseñar la estrategia?** Es un proyecto de portfolio que demuestra estadística, series temporales y cómo probar ideas sin engañarse. Un «no» bien demostrado es un éxito.
@@ -26,7 +26,7 @@ Operar en real, datos intradía, optimizar parámetros, aprendizaje automático,
 | **Motor propio pequeño (elegido)** | Cada euro se puede seguir y probar | Hay que escribir más tests |
 | Notebook único | Lo más rápido | Difícil de probar y poco profesional |
 
-Elección propuesta por Claude; la confirma Sergio al aprobar este documento.
+Elección propuesta por Claude y confirmada por Sergio al aprobar este documento.
 
 ## Datos
 - Yahoo Finance con `yfinance`, precios diarios ajustados por dividendos y splits. Descarga del 2008-06-01 al 2026-11-30, ambos incluidos, para tener historia suficiente en la formación de 756 días.

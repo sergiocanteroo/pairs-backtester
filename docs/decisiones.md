@@ -12,7 +12,7 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **Fechas repetidas o precios nulos, negativos o infinitos** detienen la descarga; no se corrigen solos.
 - **La huella de la configuración** incluye también `SPY` y las fechas de descarga.
 - **Tests añadidos al plan:** reintentos, descarga vacía o parcial, orden de fechas y comando `pairs fetch`. Usan un Yahoo simulado, sin internet.
-- **Rama:** `main` contiene los archivos entregados; el código va en `build-backtester`.
+- **Rama:** `main` contiene los archivos entregados; el código se desarrolló en `build-backtester` y se pasó a `main` al publicar.
 - **No repetir `pairs fetch` sin motivo.** Dos descargas del mismo día difieren hasta 1,3e-6 en términos relativos, así que cambia la huella de los datos. `data/prices.parquet` no está en git: conviene guardar una copia, porque el cerrojo de la reserva depende de ese archivo exacto.
 
 ## Tarea 2
@@ -91,6 +91,10 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **`reports/index.html` pesa unos 5 MB** porque lleva Plotly dentro, para que se abra sin internet.
 - **Comprobado:** página vista a 1280 y 390 píxeles, cifras del README contrastadas con `results/` y tests en una copia limpia del repositorio.
 
-## Estado al cerrar la sesión (2026-12-23)
-- **Hecho:** Tareas 1 a 8, en la rama `build-backtester`. El paso 5 de la Tarea 7 solo se usa si aparece un fallo real.
-- **Siguiente:** punto de control D. Sergio lee el README y decide si se publica. No se ha subido nada a GitHub.
+## Publicación (2026-12-23)
+- Sergio aprobó el punto de control D y pidió publicar. El repositorio público es https://github.com/sergiocanteroo/pairs-backtester.
+- **Comprobado:** los 116 tests y `ruff` pasan también en GitHub, el README se ve bien sin iniciar sesión y los precios de Yahoo no están publicados.
+
+## Estado final (2026-12-23)
+- **Hecho:** Tareas 1 a 8 y los cuatro puntos de control, en la rama `main`.
+- **Pendiente:** nada. El paso 5 de la Tarea 7 sigue sin marcar porque solo se usa si aparece un fallo real del código.
