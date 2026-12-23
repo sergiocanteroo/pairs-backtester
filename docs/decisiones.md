@@ -56,7 +56,25 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **Código del programa:** sin cambios; no se encontró ningún fallo.
 - **Datos:** la huella de `data/prices.parquet` coincide con la de `results/data_quality.json`.
 
+## Tarea 6
+- **Datos visibles en `dev`:** los precios se cortan el 2019-12-31 antes de calcular nada. Un test cambia los precios de la reserva y comprueba que `dev.json` solo cambia en la huella de los datos.
+- **Semilla:** `pairs dev` admite `--seed`; `pairs holdout` no, para que no se pueda repetir la reserva hasta que salga una semilla favorable.
+- **Cartera que nunca opera, en placebo y bootstrap:** cuenta como efectivo, con Sharpe 0.
+- **Empates en el placebo:** un sorteo con el mismo Sharpe que la estrategia cuenta en contra de la estrategia.
+- **`pairs report`** se deja para la Tarea 8, que es la que crea el informe.
+- **Tests añadidos al plan:** empates y casos límite del veredicto, anchura del intervalo frente a la teoría, longitud de los bloques, máximo por acción, sorteo imposible, límites de beta, placebo igual al motor cuando solo hay un par posible, contenido de `dev.json` y cerrojo previo al cálculo.
+- **Reproducible:** dos ejecuciones de `pairs dev` dan archivos idénticos byte a byte.
+- **Tres operaciones de `dev.json` recalculadas con pandas, sin usar el paquete** (regresión, z, fechas, beneficio, costes y préstamo). Diferencia máxima: 3e-17.
+
+| Par | Sentido | Entrada | Salida | Motivo de salida | Beneficio neto por unidad de hueco |
+|---|---|---|---|---|---|
+| AEP/SO | largo | 2012-04-13 | 2012-06-21 | z cruza −0,5 | +0,016786 |
+| AMGN/BMY | corto | 2014-08-06 | 2014-10-29 | stop | −0,107021 |
+| PM/CL | largo | 2012-10-19 | 2013-01-03 | fin de ventana | −0,004441 |
+
+- **Revisión de `quant-reviewer`:** ningún fallo en las cifras de desarrollo y uno en el cerrojo. La semilla, las muestras y el bloque del bootstrap, el número de placebos y los escenarios de coste no entraban en la huella: se podía repetir la reserva cambiándolos y alterar el veredicto. Ahora están en `config.py` y en la huella, con tests que fallaban antes del cambio. Al repetir `pairs dev` solo cambió `config_hash`.
+
 ## Estado al cerrar la sesión (2026-12-23)
-- **Hecho:** Tareas 1 a 5, en la rama `build-backtester`. Punto de control A aprobado por Sergio. Pasan los 68 tests y `ruff` no da avisos.
-- **Siguiente:** Tarea 6 (validación, comandos y desarrollo), sin empezar. Al terminarla se para en el punto de control B.
-- **Dudas abiertas para Sergio:** ninguna.
+- **Hecho:** Tareas 1 a 6, en la rama `build-backtester`. Punto de control A aprobado por Sergio.
+- **Siguiente:** punto de control B, pendiente de Sergio. La Tarea 7 no está empezada y la reserva no se ha abierto.
+- **Dudas abiertas para Sergio:** ninguna que cambie el diseño.

@@ -20,6 +20,15 @@ DATA_END = "2026-11-30"
 DEV_PERIOD = ("2012-01-03", "2019-12-31")
 HOLDOUT_PERIOD = ("2020-01-02", "2026-11-30")
 
+SEED = 20261223
+COST_SCENARIOS = (0.0, 5.0, 10.0, 20.0)
+PLACEBO_PORTFOLIOS = 1000
+BOOTSTRAP_SAMPLES = 2000
+MEAN_BLOCK = 21
+# Development only.
+SENSITIVITY_ENTRY = (1.5, 2.0, 2.5)
+SENSITIVITY_FORMATION = (252, 504, 756)
+
 
 @dataclass(frozen=True)
 class StrategyConfig:
@@ -42,7 +51,7 @@ class StrategyConfig:
 
 
 def config_hash(cfg: StrategyConfig) -> str:
-    """SHA-256 of everything that defines the experiment, including universe and dates."""
+    """SHA-256 of everything that defines the experiment, including how it is validated."""
     content = {
         "strategy": asdict(cfg),
         "sectors": SECTORS,
@@ -51,5 +60,10 @@ def config_hash(cfg: StrategyConfig) -> str:
         "data_end": DATA_END,
         "dev_period": DEV_PERIOD,
         "holdout_period": HOLDOUT_PERIOD,
+        "seed": SEED,
+        "cost_scenarios": COST_SCENARIOS,
+        "placebo_portfolios": PLACEBO_PORTFOLIOS,
+        "bootstrap_samples": BOOTSTRAP_SAMPLES,
+        "mean_block": MEAN_BLOCK,
     }
     return hashlib.sha256(json.dumps(content, sort_keys=True).encode()).hexdigest()

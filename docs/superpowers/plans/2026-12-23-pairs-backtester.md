@@ -334,7 +334,7 @@ def test_max_drawdown_includes_starting_capital():
 - `claim_holdout(path: Path, cfg_hash: str, data_hash: str) -> None`; lanza `HoldoutLocked(RuntimeError)`
 - CLI: `pairs fetch|dev|holdout|report`; `dev` y `holdout` escriben `results/dev.json` y `results/holdout.json`
 
-- [ ] **Step 1: Tests que fallan**
+- [x] **Step 1: Tests que fallan**
 
 ```python
 def test_placebo_p_never_zero():
@@ -363,18 +363,18 @@ def test_bootstrap_reproducible_and_ordered():
     assert bootstrap_sharpe(np.zeros(100), 100, 21, 1) is None
 ```
 
-- [ ] **Step 2:** Test del placebo con el fixture de la Tarea 5: longitud `n`, misma semilla → mismo resultado, semilla distinta → resultado distinto. Test de CLI: `pairs holdout` sin `--confirm` sale con código distinto de 0 y no crea el cerrojo.
-- [ ] **Step 3:** `uv run pytest tests/test_validation.py tests/test_cli.py` → FAIL.
-- [ ] **Step 4:** Implementar.
+- [x] **Step 2:** Test del placebo con el fixture de la Tarea 5: longitud `n`, misma semilla → mismo resultado, semilla distinta → resultado distinto. Test de CLI: `pairs holdout` sin `--confirm` sale con código distinto de 0 y no crea el cerrojo.
+- [x] **Step 3:** `uv run pytest tests/test_validation.py tests/test_cli.py` → FAIL.
+- [x] **Step 4:** Implementar.
   - Bootstrap circular con longitudes geométricas de media 21; percentiles 2,5 y 97,5.
   - Placebo: simular una sola vez cada par posible de cada ventana (270 como máximo) con `fit_spread` y sentido alfabético, conservando solo betas entre 1/3 y 3, y después sortear. Mismo número de pares que la selección real y máximo de 2 por acción. No aplicar filtros de p-valor ni vida media. Si un sorteo no completa el número, repetirlo hasta 100 veces y luego fallar con un mensaje claro.
   - `dev`: resultado principal, 4 escenarios de coste, 1.000 placebos, bootstrap y 9 combinaciones de sensibilidad. La selección se reutiliza cuando no cambia la formación.
   - `holdout --confirm`: lo mismo sin sensibilidad y con veredicto. Reclama el cerrojo antes de calcular.
   - JSON con configuración, huellas, versiones, semilla, serie diaria, métricas y pares.
-- [ ] **Step 5:** `uv run pytest` → PASS. Ejecutar `uv run pairs dev` dos veces: los JSON deben ser idénticos.
-- [ ] **Step 6:** Recalcular a mano, con pandas y fuera del paquete, el beneficio de 3 operaciones reales de `dev.json`. Deben coincidir con error < 1e-9. Anotar la comprobación en `docs/decisiones.md`.
-- [ ] **Step 7:** Pedir al agente `quant-reviewer` que compare el código con el diseño. Corregir solo lo que afecte al resultado, con un test por fallo, y repetir `pairs dev`.
-- [ ] **Step 8:** Commit `feat: add validation and development run`.
+- [x] **Step 5:** `uv run pytest` → PASS. Ejecutar `uv run pairs dev` dos veces: los JSON deben ser idénticos.
+- [x] **Step 6:** Recalcular a mano, con pandas y fuera del paquete, el beneficio de 3 operaciones reales de `dev.json`. Deben coincidir con error < 1e-9. Anotar la comprobación en `docs/decisiones.md`.
+- [x] **Step 7:** Pedir al agente `quant-reviewer` que compare el código con el diseño. Corregir solo lo que afecte al resultado, con un test por fallo, y repetir `pairs dev`.
+- [x] **Step 8:** Commit `feat: add validation and development run`.
 
 **Punto de control B.** Enseñar a Sergio desarrollo, costes, placebo y sensibilidad. Preguntas que debe poder responder: *¿por qué la señal se ejecuta un día después?* y *¿qué demuestra el placebo que no demuestra un Sharpe positivo?* Corregir fallos, no parámetros.
 

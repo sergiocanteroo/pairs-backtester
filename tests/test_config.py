@@ -1,3 +1,6 @@
+import pytest
+
+from pairs_backtester import config
 from pairs_backtester.config import SECTORS, StrategyConfig, config_hash
 
 
@@ -14,4 +17,13 @@ def test_hash_changes_with_config():
 def test_hash_covers_sectors(monkeypatch):
     before = config_hash(StrategyConfig())
     monkeypatch.setitem(SECTORS, "energy", ["XOM"])
+    assert config_hash(StrategyConfig()) != before
+
+
+@pytest.mark.parametrize(
+    "name", ["SEED", "BOOTSTRAP_SAMPLES", "MEAN_BLOCK", "PLACEBO_PORTFOLIOS", "COST_SCENARIOS"]
+)
+def test_hash_covers_validation_settings(monkeypatch, name):
+    before = config_hash(StrategyConfig())
+    monkeypatch.setattr(config, name, 7, raising=False)
     assert config_hash(StrategyConfig()) != before
