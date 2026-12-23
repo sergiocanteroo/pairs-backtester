@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(uv sync *)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run pairs dev *)",
+      "Bash(uv run pairs report *)"
+    ],
+    "ask": [
+      "Bash(uv run pairs holdout *)",
+      "Bash(git push *)",
+      "Bash(gh repo create *)"
+    ],
+    "deny": [
+      "Edit(/results/**)",
+      "Edit(/data/**)",
+      "Read(./.env)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet \"$CLAUDE_PROJECT_DIR/.claude/hooks/format_python.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_before_stop.py\"",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
