@@ -241,7 +241,7 @@ def test_only_same_sector_and_complete_history():
 - `simulate_pair(py: np.ndarray, px: np.ndarray, beta: float, target: np.ndarray, cfg) -> PairResult`
 - `trade_pair(py: np.ndarray, px: np.ndarray, fit: PairFit, cfg) -> PairResult`
 
-- [ ] **Step 1: Tests que fallan**
+- [x] **Step 1: Tests que fallan**
 
 ```python
 @pytest.mark.parametrize("z,expected", [
@@ -275,13 +275,13 @@ def test_open_position_closed_on_last_day():
     assert result.trades[0].exit == 4
 ```
 
-- [ ] **Step 2:** `uv run pytest tests/test_signals.py tests/test_engine.py` → FAIL.
-- [ ] **Step 3:** Implementar. Posición tras el cierre: `held[0]=0`, `held[t]=target[t-1]`, `held[-1]=0`. Cada día: primero beneficio y préstamo de la posición anterior; después, operaciones y costes. Al salir, el coste usa el valor de mercado de las dos patas. Si la desviación de formación es 0, `trade_pair` no opera.
-- [ ] **Step 4:** Repetir → PASS.
-- [ ] **Step 5: Control sintético.** Con `make_pair(630, beta, phi, seed)`, semillas 0-199, primeros 504 días para ajustar con `fit_spread` y el resto para `trade_pair`, omitiendo betas ≤ 0 y con préstamo de 0,005:
+- [x] **Step 2:** `uv run pytest tests/test_signals.py tests/test_engine.py` → FAIL.
+- [x] **Step 3:** Implementar. Posición tras el cierre: `held[0]=0`, `held[t]=target[t-1]`, `held[-1]=0`. Cada día: primero beneficio y préstamo de la posición anterior; después, operaciones y costes. Al salir, el coste usa el valor de mercado de las dos patas. Si la desviación de formación es 0, `trade_pair` no opera.
+- [x] **Step 4:** Repetir → PASS.
+- [x] **Step 5: Control sintético.** Con `make_pair(630, beta, phi, seed)`, semillas 0-199, primeros 504 días para ajustar con `fit_spread` y el resto para `trade_pair`, omitiendo betas ≤ 0 y con préstamo de 0,005:
   - `beta=1, phi=0.95`, coste 5: beneficio medio > 0,015.
   - `beta=0, phi=1`, coste 0: valor absoluto del estadístico t de la media < 2.
-- [ ] **Step 6:** `uv run pytest` → PASS. Commit `feat: add signals and audited pair engine`.
+- [x] **Step 6:** `uv run pytest` → PASS. Commit `feat: add signals and audited pair engine`.
 
 ### Task 5: Cartera y métricas
 
