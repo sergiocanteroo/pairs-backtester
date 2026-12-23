@@ -29,3 +29,9 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **Recuentos:** `tested`, `below_p` y `fdr_survivors` se calculan sobre todos los pares probados, antes de filtrar por beta, vida media o máximo de pares.
 - **Tests añadidos al plan:** límites de fechas, mínimo exacto de 21 días, beta baja, vida media corta, máximo de 10 pares, empates, recuentos, un par fabricado que debe encontrar y ventana sin acciones válidas.
 - **Comprobación con datos reales, solo desarrollo (2026-12-23).** Cifras provisionales, no salen de `results/` y no deben citarse en el informe. Hay 16 ventanas, la última de 122 días, con 270 pares probados en cada una. Pasan p < 0,05 entre 8 y 27 pares por ventana, 15,9 de media; por azar cabría esperar hasta unos 13,5. Solo 12 superan Benjamini-Hochberg en total, y en 11 ventanas ninguno. Se eligen entre 7 y 10 pares por ventana. No se ha cambiado ningún parámetro por esto. La reserva no se ha mirado.
+- **Lectura de esa comprobación:** hay pocos más pares con p < 0,05 de los que daría el azar, así que muchos de los elegidos podrían ser casualidad. No dice si la estrategia gana o pierde: faltan operaciones, costes y placebo. No es motivo para tocar parámetros.
+
+## Estado al cerrar la sesión (2026-12-23)
+- **Hecho:** Tareas 1, 2 y 3, en la rama `build-backtester`. Punto de control A aprobado por Sergio. Pasan los 36 tests y `ruff` no da avisos.
+- **Siguiente:** Tarea 4 (señales y contabilidad), sin empezar. El próximo punto de control es el B, tras la Tarea 6.
+- **Dudas abiertas para Sergio:** ninguna.
