@@ -50,6 +50,12 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **Tests añadidos al plan:** capital encadenado entre ventanas, tabla de operaciones frente al motor, ventana sin pares, cartera que nunca opera, resumen completo calculado con cifras conocidas y exceso de pares.
 - **Prueba de futuro comprobada:** se modificó a propósito la selección para que viera también los días operados y la prueba falló, como debe. El cambio se deshizo.
 
+## Repaso antes de la Tarea 6 (2026-12-23)
+- **Contabilidad recalculada con otro método** (caja más valor de mercado de las posiciones): 6.782 operaciones aleatorias y todos los pares elegidos en desarrollo con precios reales. Diferencia máxima: 2e-15. No se miraron rentabilidades ni la reserva.
+- **Errores introducidos a propósito:** los tests detectaron 12 de 13. El que se escapaba (quitar la protección de desviación 0) no cambiaba el resultado, solo provocaba una división por cero. Se reforzó ese test y ya lo detecta.
+- **Código del programa:** sin cambios; no se encontró ningún fallo.
+- **Datos:** la huella de `data/prices.parquet` coincide con la de `results/data_quality.json`.
+
 ## Estado al cerrar la sesión (2026-12-23)
 - **Hecho:** Tareas 1 a 5, en la rama `build-backtester`. Punto de control A aprobado por Sergio. Pasan los 68 tests y `ruff` no da avisos.
 - **Siguiente:** Tarea 6 (validación, comandos y desarrollo), sin empezar. Al terminarla se para en el punto de control B.

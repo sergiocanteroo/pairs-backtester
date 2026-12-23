@@ -73,6 +73,7 @@ def test_trade_pair_uses_frozen_formation_values():
     assert [(t.entry, t.exit, t.side) for t in result.trades] == [(2, 4, -1)]
 
 
+@pytest.mark.filterwarnings("error")  # z must not be computed at all: it would divide by zero
 def test_zero_deviation_never_trades():
     fit = PairFit("Y", "X", 0.0, 1.0, 0.0, 0.0, 10, .01)
     result = trade_pair(X * 2, X, fit, StrategyConfig())
