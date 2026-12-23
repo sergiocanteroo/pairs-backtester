@@ -106,3 +106,4 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **Texto ligado al veredicto:** está escrito para «no concluyente». Con otro veredicto, `pairs report` no genera la historia.
 - **Cifra nueva:** de las 113 parejas elegidas en las 13 primeras ventanas de la reserva, 24 volvieron a salir en la siguiente. Se calcula con `windows` de `results/holdout.json`.
 - **`equity.svg`** cambia de colores para ir a juego; los datos son los mismos.
+- **GitHub Pages:** activado a petición de Sergio, desde la rama `main`, en https://sergiocanteroo.github.io/pairs-backtester/. `index.html` de la raíz solo redirige a la historia, y `.nojekyll` hace que los archivos se publiquen tal cual.

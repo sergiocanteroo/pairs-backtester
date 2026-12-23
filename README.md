@@ -1,6 +1,6 @@
 # ¿Aporta algo elegir pares de acciones por cointegración?
 
-*[English summary below](#english-summary)*
+**[Ver la historia interactiva](https://sergiocanteroo.github.io/pairs-backtester/)** | *[English summary below](#english-summary)*
 
 ![Mil carteras elegidas al azar, ordenadas de peor a mejor, y la nuestra en color. Queda hacia la mitad: 462 quedaron peor y 538 quedaron igual o mejor.](reports/mil-carteras.svg)
 
@@ -27,10 +27,12 @@ En la reserva (2020-2026), la estrategia perdió un 0,30 % al año después de c
 - **El placebo no nota la diferencia.** De 1.000 carteras con pares al azar, mismas reglas y mismos costes, 538 igualaron o superaron a la nuestra.
 - **Los costes no son la única causa.** Incluso sin coste de operar, el Sharpe de la reserva fue −0,03.
 
-Hay dos páginas para ver el resultado. Descárgalas y ábrelas en el navegador, sin servidor ni internet:
+Hay dos páginas para ver el resultado:
 
-- [`reports/historia.html`](reports/historia.html): la historia en imágenes, interactiva y sin tecnicismos.
-- [`reports/index.html`](reports/index.html): el informe completo, con todas las cifras.
+- [La historia en imágenes](https://sergiocanteroo.github.io/pairs-backtester/reports/historia.html), interactiva y sin tecnicismos.
+- [El informe completo](https://sergiocanteroo.github.io/pairs-backtester/reports/index.html), con todas las cifras.
+
+También funcionan sin internet si descargas los archivos de [`reports/`](reports/).
 
 ## Método en cinco pasos
 
