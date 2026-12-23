@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>¿Aporta algo elegir pares por cointegración?</title>
+<style>
+:root { color-scheme: light; --ink: #191919; --muted: #5c5c5c; --line: #e2e2e2; --accent: #257de0; --wash: #f5f6f8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main, header, footer { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+header { padding-top: 56px; }
+h1 { font-size: clamp(1.9rem, 5.4vw, 3rem); line-height: 1.12; letter-spacing: -.02em; margin: .3em 0 .5em; text-wrap: balance; }
+h2 { font-size: 1.45rem; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 .5em; text-wrap: balance; }
+p { margin: 0 0 1em; max-width: 68ch; }
+section { padding: 40px 0 8px; margin-top: 32px; border-top: 1px solid var(--line); }
+.verdict { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 600; font-size: .95rem; }
+.lead { font-size: 1.15rem; }
+.note { color: var(--muted); font-size: .93rem; }
+.chart { margin: 8px 0 16px; }
+.scroll { overflow-x: auto; margin: 0 0 1em; }
+table { border-collapse: collapse; width: 100%; font-size: .97rem; }
+th, td { padding: 9px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; font-variant-numeric: tabular-nums; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; white-space: normal; }
+thead th { color: var(--muted); font-weight: 500; font-size: .9rem; }
+tbody th { font-weight: 400; }
+.main { font-weight: 650; }
+.grid td { text-align: center; border: 3px solid #fff; }
+.grid thead th { text-align: center; }
+.grid .chosen { outline: 2px solid var(--ink); outline-offset: -5px; font-weight: 650; }
+details { margin: 0 0 1em; }
+summary { cursor: pointer; color: var(--accent); font-weight: 500; padding: 6px 0; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.windows { list-style: none; padding: 0; margin: 0; }
+.windows li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.windows b { font-weight: 600; }
+.pairs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.pairs span { background: var(--wash); border-radius: 5px; padding: 1px 8px; font-size: .88rem; }
+ul.plain, ol.plain { padding-left: 1.2em; max-width: 68ch; }
+ul.plain li, ol.plain li { margin-bottom: .6em; }
+footer { margin-top: 48px; padding: 24px 20px 56px; color: var(--muted); font-size: .93rem; }
+@media (max-width: 520px) { body { font-size: 16px; } header { padding-top: 32px; } th, td { padding: 8px 6px; } }
+</style>
+<script>{{ plotly }}</script>
+</head>
+<body>
+<header>
+  <p class="verdict">Veredicto: {{ holdout.verdict }}</p>
+  <h1>{{ headline }}</h1>
+  <p class="lead">
+  {% if holdout.metrics.sharpe is none %}
+    En los años de reserva la cartera quedó sin operaciones, así que no hay nada que medir.
+  {% else %}
+    Probamos la estrategia en {{ holdout.period[0][:4] }}-{{ holdout.period[1][:4] }}, unos años que no se usaron para diseñarla.
+    Después de costes {{ "perdió" if holdout.metrics.annual_return < 0 else "ganó" }} un {{ holdout.metrics.annual_return | abs | percent(2) }} al año, con un Sharpe de {{ holdout.metrics.sharpe | number }}.
+    {% if holdout.placebo.p_value is not none %}
+    De {{ placebo_total | number(0) }} carteras con pares elegidos al azar, {{ placebo_as_good | number(0) }} lo hicieron igual o mejor.
+    {% endif %}
+  {% endif %}
+  </p>
+</header>
+<main>
+<section>
+  <h2>La reserva en cifras</h2>
+  <p>El Sharpe compara lo ganado con lo que oscila la cartera: 0 es no ganar nada. La barra muestra entre qué valores podría estar el Sharpe de verdad, dado lo que varían los datos.</p>
+  <div class="chart">{{ charts.interval }}</div>
+  {% if half_width is not none %}
+  <p class="note">La barra de la reserva abarca unos {{ half_width | number(1) }} puntos a cada lado. Con estos años de datos, una ventaja pequeña no se distinguiría de la suerte: «no concluyente» no significa «demostrado que no funciona».</p>
+  {% endif %}
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Reserva</th><th>Desarrollo</th></tr></thead>
+    <tbody>
+      <tr><th>Periodo</th><td>{{ holdout.period[0][:4] }}-{{ holdout.period[1][:4] }}</td><td>{{ dev.period[0][:4] }}-{{ dev.period[1][:4] }}</td></tr>
+      <tr><th>Sharpe neto</th>{% for result in (holdout, dev) %}<td{% if loop.first %} class="main"{% endif %}>{{ result.metrics.sharpe | number }}</td>{% endfor %}</tr>
+      <tr><th>Intervalo del 95 % del Sharpe</th>{% for result in (holdout, dev) %}{% set interval = result.bootstrap.sharpe_interval %}<td{% if loop.first %} class="main"{% endif %}>{% if interval is none %}sin operaciones{% else %}{{ interval[0] | number }} a {{ interval[1] | number }}{% endif %}</td>{% endfor %}</tr>
+      {% for label, key, format in [
+        ("Rentabilidad anual neta", "annual_return", "percent2"),
+        ("Oscilación anual (volatilidad)", "annual_vol", "percent"),
+        ("Caída máxima", "max_drawdown", "percent"),
+        ("Operaciones", "trades", "count"),
+        ("Operaciones ganadoras", "win_rate", "percent"),
+        ("Días de bolsa por operación", "mean_holding_days", "count"),
+        ("Beta con el mercado", "market_beta", "number")] %}
+      <tr><th>{{ label }}</th>{% for result in (holdout, dev) %}<td{% if loop.first %} class="main"{% endif %}>
+        {%- set value = result.metrics[key] -%}
+        {{ value | percent if format == "percent" else value | percent(2) if format == "percent2" else value | number(0) if format == "count" else value | number }}</td>{% endfor %}</tr>
+      {% endfor %}
+      <tr><th>p del placebo</th>{% for result in (holdout, dev) %}<td{% if loop.first %} class="main"{% endif %}>{{ result.placebo.p_value | number }}</td>{% endfor %}</tr>
+    </tbody>
+  </table></div>
+  <details><summary>La regla del veredicto, fijada antes de ver los resultados</summary>
+    <ul class="plain">
+      <li><b>A favor:</b> todo el intervalo del Sharpe queda por encima de 0 y la p del placebo es menor que 0,05.</li>
+      <li><b>En contra:</b> todo el intervalo queda por debajo de 0.</li>
+      <li><b>No concluyente:</b> cualquier otro caso.</li>
+    </ul>
+  </details>
+</section>
+
+<section>
+  <h2>100 invertidos al inicio de cada periodo</h2>
+  <p>Valor de la cartera después de costes. La línea vertical separa los años usados para construir y revisar el programa de los años reservados, que se abrieron una sola vez, al final.</p>
+  <div class="chart">{{ charts.equity }}</div>
+</section>
+
+<section>
+  <h2>Caídas desde el máximo</h2>
+  <p>Cuánto se perdía en cada momento respecto al mejor valor anterior del mismo periodo. En la reserva, la peor caída fue del {{ holdout.metrics.max_drawdown | abs | percent }}.</p>
+  <div class="chart">{{ charts.drawdown }}</div>
+</section>
+
+<section>
+  <h2>Qué se llevan los costes</h2>
+  <p>El resultado principal supone 5 puntos básicos (0,05 %) sobre cada importe comprado o vendido, más un 0,5 % anual por el préstamo de las acciones vendidas en corto. Aquí se repite con otros costes de operar.</p>
+  <div class="chart">{{ charts.costs }}</div>
+  <div class="scroll"><table>
+    <thead><tr><th>Puntos básicos</th><th>Sharpe, reserva</th><th>Sharpe, desarrollo</th></tr></thead>
+    <tbody>
+    {% for cost in holdout.costs %}
+      <tr{% if cost.cost_bps == holdout.config.cost_bps %} class="main"{% endif %}><td>{{ cost.cost_bps | number(0) }}</td><td>{{ cost.sharpe | number }}</td><td>{{ dev.costs[loop.index0].sharpe | number }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>La prueba del placebo: ¿y si los pares se eligen al azar?</h2>
+  <p>{{ placebo_total | number(0) }} carteras con el mismo número de pares, las mismas reglas y los mismos costes, pero con pares sorteados dentro de cada sector. Si la cointegración sirviera para elegir, nuestra cartera quedaría a la derecha de casi todas.</p>
+  <div class="chart">{{ charts.placebo }}</div>
+  {% if holdout.placebo.p_value is not none %}
+  <p>{{ placebo_as_good | number(0) }} de {{ placebo_total | number(0) }} la igualan o superan: p = {{ holdout.placebo.p_value | number }}. Haría falta menos de 0,05 para decir que elegir así supera al azar.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>¿Depende de los parámetros?</h2>
+  <p>Sharpe neto en desarrollo con nueve combinaciones: cuántas desviaciones hacen falta para entrar (filas) y cuántos días se usan para elegir los pares (columnas). La recuadrada es la del diseño, fijada de antemano. Se publican todas y no se eligió la mejor: hacerlo sería ajustar la estrategia al pasado.</p>
+  <div class="scroll"><table class="grid">
+    <thead><tr><th>Entrada</th>{% for f in sensitivity.formations %}<th>{{ f }} días</th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for row in sensitivity.rows %}
+      <tr><th>{{ row.entry | number(1) }}</th>{% for cell in row.cells %}<td style="background:{{ cell.tint }}"{% if cell.chosen %} class="chosen"{% endif %}>{{ cell.sharpe | number }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Los pares elegidos</h2>
+  <p>En la reserva se probaron {{ counts.tested | number(0) }} pares, sumando todas las ventanas. {{ counts.below_p | number(0) }} parecían cointegrar (p&nbsp;&lt;&nbsp;{{ holdout.config.p_max | number }}); solo por azar cabría esperar hasta unos {{ counts.by_chance | number(0) }}. Con una corrección por haber hecho tantas pruebas (Benjamini-Hochberg), quedan {{ counts.fdr | number(0) }}. Muchos de los {{ counts.chosen | number(0) }} elegidos podrían ser casualidades.</p>
+  {% for label, result in (("reserva", holdout), ("desarrollo", dev)) %}
+  <details><summary>Ver los pares de cada ventana de {{ label }}</summary>
+    <ul class="windows">
+    {% for window in result.windows %}
+      <li><b>{{ window.trade_start | day }} a {{ window.trade_end | day }}</b>
+        <span class="note">· {{ window.below_p }} de {{ window.tested }} con p baja, {{ window.fdr_survivors }} tras la corrección</span>
+        <div class="pairs">{% for pair in window.pairs %}<span>{{ pair.y }}/{{ pair.x }}</span>{% else %}<span>ningún par</span>{% endfor %}</div></li>
+    {% endfor %}
+    </ul>
+  </details>
+  {% endfor %}
+</section>
+
+<section>
+  <h2>Cómo funciona</h2>
+  <ol class="plain">
+    <li>Se toman 60 acciones grandes de EE. UU. de seis sectores y se comparan de dos en dos dentro de cada sector.</li>
+    <li>Con los {{ holdout.config.formation_days }} días de bolsa anteriores se buscan pares cuya diferencia de precio tiende a volver a su media (cointegración). Se eligen {{ holdout.config.max_pairs }} como máximo.</li>
+    <li>Durante los 126 días siguientes, si la diferencia se aleja {{ holdout.config.entry_z | number(0) }} desviaciones de su media, se compra la acción barata y se vende en corto la cara.</li>
+    <li>La señal se calcula al cierre de un día y se ejecuta al cierre del siguiente. Se cierra cuando la diferencia se corrige, cuando se dispara o al acabar la ventana.</li>
+    <li>Se avanza 126 días y se repite, con los parámetros congelados.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Limitaciones</h2>
+  <ul class="plain">
+    <li><b>Solo hay supervivientes.</b> La lista de acciones se eligió hoy, así que faltan las empresas que quebraron o dejaron de cotizar. Esto puede mejorar los resultados de forma artificial y no se puede corregir con datos gratuitos.</li>
+    <li><b>El préstamo de acciones es un supuesto:</b> 0,5 % anual igual para todas y siempre disponible.</li>
+    <li><b>Se supone que se opera al precio de cierre,</b> sin mover el mercado.</li>
+    <li><b>El efectivo rinde un 0 %.</b> Los huecos sin par no ganan nada.</li>
+    <li><b>Los precios son de Yahoo Finance,</b> gratuitos y sin garantía.</li>
+    <li><b>Es una sola estrategia.</b> El resultado vale para estas reglas y estas acciones, no para todo el trading de pares.</li>
+  </ul>
+</section>
+</main>
+<footer>
+  <p><b>No es una recomendación de inversión.</b> Es un ejercicio de estadística. Todas las cifras salen de <code>results/dev.json</code> y <code>results/holdout.json</code>.</p>
+</footer>
+</body>
+</html>

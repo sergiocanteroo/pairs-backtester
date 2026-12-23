@@ -79,7 +79,18 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 - **Segunda revisión de `quant-reviewer`:** el hueco del cerrojo quedó cerrado y no hay fallos en el recorrido de `pairs holdout`. Encontró otro resquicio menor: el orden de los sectores cambia el sorteo del placebo y no entraba en la huella. Ya entra, con un test que fallaba antes. Al repetir `pairs dev` solo cambió `config_hash`.
 - **Datos:** la huella de `data/prices.parquet` coincide con la de `results/dev.json` y `results/data_quality.json`.
 
+## Reserva abierta (2026-12-23)
+- Sergio la abrió con `/abrir-reserva`, sobre el commit de la etiqueta `pre-holdout`. Se ejecutó una sola vez.
+- **Veredicto: no concluyente.** Las cifras están en `results/holdout.json`. No se ha cambiado ningún parámetro ni código de cálculo desde entonces.
+
+## Tarea 8
+- **Curvas y caídas:** cada periodo empieza en 100, para que coincidan con sus métricas. No se encadenan los dos.
+- **`pairs report`** se niega si `dev.json` y `holdout.json` no comparten configuración y datos.
+- **Gráfico del README:** `pairs report` escribe también `reports/equity.svg`, porque GitHub no muestra HTML.
+- **Solo tema claro** en el informe: es lo más simple.
+- **`reports/index.html` pesa unos 5 MB** porque lleva Plotly dentro, para que se abra sin internet.
+- **Comprobado:** página vista a 1280 y 390 píxeles, cifras del README contrastadas con `results/` y tests en una copia limpia del repositorio.
+
 ## Estado al cerrar la sesión (2026-12-23)
-- **Hecho:** Tareas 1 a 6 y pasos 1 y 2 de la Tarea 7, en la rama `build-backtester`. Puntos de control A y B aprobados por Sergio.
-- **Siguiente:** Sergio escribe `/abrir-reserva`. La etiqueta `pre-holdout` marca el commit con el que se abre; cualquier commit posterior obliga a moverla.
-- **Dudas abiertas para Sergio:** ninguna.
+- **Hecho:** Tareas 1 a 8, en la rama `build-backtester`. El paso 5 de la Tarea 7 solo se usa si aparece un fallo real.
+- **Siguiente:** punto de control D. Sergio lee el README y decide si se publica. No se ha subido nada a GitHub.

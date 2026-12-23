@@ -28,6 +28,7 @@ from pairs_backtester.config import (
 from pairs_backtester.data import DataError, fetch_prices, file_hash, load_prices, quality_report
 from pairs_backtester.metrics import summarize
 from pairs_backtester.portfolio import run_backtest, select_all
+from pairs_backtester.report import build_report
 from pairs_backtester.validation import (
     HoldoutLocked,
     bootstrap_sharpe,
@@ -40,6 +41,11 @@ from pairs_backtester.windows import make_windows
 
 PRICES = Path("data/prices.parquet")
 RESULTS = Path("results")
+REPORT = Path("reports/index.html")
+
+
+class ResultsError(ValueError):
+    """The saved results are missing or do not belong together."""
 
 
 def _write_json(path: Path, content: dict) -> None:
@@ -170,6 +176,17 @@ def _holdout() -> None:
     print(f"Saved {RESULTS / 'holdout.json'}")
 
 
+def _report() -> None:
+    paths = [RESULTS / "dev.json", RESULTS / "holdout.json"]
+    if missing := [str(p) for p in paths if not p.exists()]:
+        raise ResultsError(f"Missing results: {', '.join(missing)}")
+    dev, holdout = (json.loads(p.read_text()) for p in paths)
+    if any(dev[key] != holdout[key] for key in ("config_hash", "data_hash")):
+        raise ResultsError("Both results need the same configuration and data; run `pairs dev`")
+    build_report(dev, holdout, REPORT)
+    print(f"Saved {REPORT}")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="pairs")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -178,6 +195,7 @@ def main(argv: list[str] | None = None) -> int:
     dev.add_argument("--seed", type=int, default=SEED)
     holdout = commands.add_parser("holdout", help="open the holdout period, once")
     holdout.add_argument("--confirm", action="store_true")
+    commands.add_parser("report", help="build the HTML report from the saved results")
     args = parser.parse_args(argv)
     if args.command == "holdout" and not args.confirm:
         print("error: opening the holdout needs --confirm", file=sys.stderr)
@@ -187,9 +205,11 @@ def main(argv: list[str] | None = None) -> int:
             _fetch()
         elif args.command == "dev":
             _dev(args.seed)
+        elif args.command == "report":
+            _report()
         else:
             _holdout()
-    except (DataError, HoldoutLocked) as error:
+    except (DataError, HoldoutLocked, ResultsError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     return 0

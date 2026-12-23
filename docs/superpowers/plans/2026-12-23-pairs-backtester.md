@@ -384,8 +384,8 @@ def test_bootstrap_reproducible_and_ordered():
 
 - [x] **Step 1:** Si el código cambió después de la revisión de la Tarea 6, pedir otra a `quant-reviewer` sobre esos cambios. Corregir lo que afecte al resultado con un test por fallo.
 - [x] **Step 2:** `uv run pytest && uv run ruff check .` → todo correcto. Commit y etiqueta `pre-holdout`.
-- [ ] **Step 3:** Parar y pedir a Sergio que escriba `/abrir-reserva`. Ese comando ejecuta la reserva y guarda el commit.
-- [ ] **Step 4:** Comprobar que el commit `results: record holdout run` contiene los dos archivos.
+- [x] **Step 3:** Parar y pedir a Sergio que escriba `/abrir-reserva`. Ese comando ejecuta la reserva y guarda el commit.
+- [x] **Step 4:** Comprobar que el commit `results: record holdout run` contiene los dos archivos.
 - [ ] **Step 5:** Si después aparece un fallo real del código: test que lo reproduzca, corrección, y publicar el resultado anterior y el nuevo con la explicación. Sergio archiva a mano el cerrojo y el resultado antiguos en `results/archive/`; no se borran.
 
 **Punto de control C.** Leer juntos el veredicto. Pregunta: *¿qué diferencia hay entre «no concluyente» y «no funciona»?*
@@ -396,13 +396,13 @@ def test_bootstrap_reproducible_and_ordered():
 
 **Interfaces — Produces:** `build_report(dev: dict, holdout: dict, out: Path) -> None`
 
-- [ ] **Step 1: Test que falla.** Con dos diccionarios mínimos: el HTML contiene el veredicto, «supervivientes», «No es una recomendación de inversión» y el Sharpe de reserva con coma y dos decimales; no contiene ninguna etiqueta `<script src=`. Un Sharpe `None` aparece como «sin operaciones».
-- [ ] **Step 2:** `uv run pytest tests/test_report.py` → FAIL.
-- [ ] **Step 3:** Cargar la skill `dataviz` si está disponible e implementar el informe con Plotly incrustado. Orden: veredicto en una frase, cifras de reserva, curva con frontera entre desarrollo y reserva, caídas, costes, placebo, sensibilidad, pares y limitaciones.
-- [ ] **Step 4:** `uv run pytest` → PASS. Ejecutar `uv run pairs report` y mirar la página a 1280 y 390 píxeles de ancho.
-- [ ] **Step 5:** README: pregunta, respuesta, gráfico, método en cinco pasos, cómo reproducirlo, limitaciones (supervivencia, préstamo supuesto, ejecución al cierre, efectivo al 0 %), uso de Claude Code y resumen en inglés. Licencia MIT.
-- [ ] **Step 6:** CI con `uv sync --locked`, `ruff check` y `pytest`.
-- [ ] **Step 7:** Usar superpowers:verification-before-completion: clonar en una carpeta limpia y ejecutar los tests. Comprobar que cada cifra del README está en `results/` y que `data/` no está en git.
-- [ ] **Step 8:** Commit `docs: add report and README`.
+- [x] **Step 1: Test que falla.** Con dos diccionarios mínimos: el HTML contiene el veredicto, «supervivientes», «No es una recomendación de inversión» y el Sharpe de reserva con coma y dos decimales; no contiene ninguna etiqueta `<script src=`. Un Sharpe `None` aparece como «sin operaciones».
+- [x] **Step 2:** `uv run pytest tests/test_report.py` → FAIL.
+- [x] **Step 3:** Cargar la skill `dataviz` si está disponible e implementar el informe con Plotly incrustado. Orden: veredicto en una frase, cifras de reserva, curva con frontera entre desarrollo y reserva, caídas, costes, placebo, sensibilidad, pares y limitaciones.
+- [x] **Step 4:** `uv run pytest` → PASS. Ejecutar `uv run pairs report` y mirar la página a 1280 y 390 píxeles de ancho.
+- [x] **Step 5:** README: pregunta, respuesta, gráfico, método en cinco pasos, cómo reproducirlo, limitaciones (supervivencia, préstamo supuesto, ejecución al cierre, efectivo al 0 %), uso de Claude Code y resumen en inglés. Licencia MIT.
+- [x] **Step 6:** CI con `uv sync --locked`, `ruff check` y `pytest`.
+- [x] **Step 7:** Usar superpowers:verification-before-completion: clonar en una carpeta limpia y ejecutar los tests. Comprobar que cada cifra del README está en `results/` y que `data/` no está en git.
+- [x] **Step 8:** Commit `docs: add report and README`.
 
 **Punto de control D.** Sergio lee el README y decide si se publica. No crear el repositorio público ni subir nada sin su sí.

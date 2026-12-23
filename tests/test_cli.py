@@ -127,3 +127,23 @@ def test_missing_prices_are_a_clear_error(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     assert cli.main(["dev"]) == 1
     assert "pairs fetch" in capsys.readouterr().err
+
+
+def test_report_needs_both_results(tmp_path, monkeypatch, capsys):
+    monkeypatch.chdir(tmp_path)
+    assert cli.main(["report"]) == 1
+    assert "dev.json" in capsys.readouterr().err
+    assert not (tmp_path / "reports").exists()
+
+
+def test_report_command_uses_the_saved_results(project, capsys):
+    root, _ = project
+    cli.main(["dev"])
+    cli.main(["holdout", "--confirm"])
+    assert cli.main(["report"]) == 0
+    assert (root / "reports" / "index.html").exists()
+
+    dev = read(root, "dev.json") | {"config_hash": "other"}
+    (root / "results" / "dev.json").write_text(json.dumps(dev))
+    assert cli.main(["report"]) == 1
+    assert "pairs dev" in capsys.readouterr().err
