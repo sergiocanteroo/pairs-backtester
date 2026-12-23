@@ -29,6 +29,7 @@ from pairs_backtester.data import DataError, fetch_prices, file_hash, load_price
 from pairs_backtester.metrics import summarize
 from pairs_backtester.portfolio import run_backtest, select_all
 from pairs_backtester.report import build_report
+from pairs_backtester.story import STORY_VERDICT, build_story
 from pairs_backtester.validation import (
     HoldoutLocked,
     bootstrap_sharpe,
@@ -42,6 +43,7 @@ from pairs_backtester.windows import make_windows
 PRICES = Path("data/prices.parquet")
 RESULTS = Path("results")
 REPORT = Path("reports/index.html")
+STORY = Path("reports/historia.html")
 
 
 class ResultsError(ValueError):
@@ -185,6 +187,9 @@ def _report() -> None:
         raise ResultsError("Both results need the same configuration and data; run `pairs dev`")
     build_report(dev, holdout, REPORT)
     print(f"Saved {REPORT}")
+    if holdout["verdict"] == STORY_VERDICT:
+        build_story(dev, holdout, STORY)
+        print(f"Saved {STORY}")
 
 
 def main(argv: list[str] | None = None) -> int:

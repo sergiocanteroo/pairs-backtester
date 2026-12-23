@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#e4eaf3">
+{% set window = sky.windows[0] %}
+<title>Las {{ sky.possible }} parejas posibles de {{ sky.stocks }} acciones en seis sectores, y las {{ window.count }} elegidas en el {{ window.label | lower }}.</title>
+<rect width="1000" height="660" fill="#14213a"/>
+{% for sector in sky.sectors %}
+<g transform="translate({{ 44 + (loop.index0 % 3) * 320 }} {{ 20 + (loop.index0 // 3) * 295 }}) scale(1.13)">
+{% include "sector_marks.j2" %}
+<text x="120" y="250" text-anchor="middle" font-size="14" font-weight="650">{{ sector.name }}</text>
+</g>
+{% endfor %}
+<text x="500" y="638" text-anchor="middle" font-size="17">{{ sky.possible }} parejas posibles. En naranja, las {{ window.count }} elegidas en el {{ window.label | lower }}.</text>
+</svg>

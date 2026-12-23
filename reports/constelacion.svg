@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#e4eaf3">
+<title>Las 270 parejas posibles de 60 acciones en seis sectores, y las 9 elegidas en el primer semestre de 2020.</title>
+<rect width="1000" height="660" fill="#14213a"/>
+<g transform="translate(44 20) scale(1.13)">
+<path d="M120.0 40.0L167.0 55.3M120.0 40.0L196.1 95.3M120.0 40.0L196.1 144.7M120.0 40.0L167.0 184.7M120.0 40.0L120.0 200.0M120.0 40.0L73.0 184.7M120.0 40.0L43.9 144.7M120.0 40.0L43.9 95.3M120.0 40.0L73.0 55.3M167.0 55.3L196.1 95.3M167.0 55.3L196.1 144.7M167.0 55.3L167.0 184.7M167.0 55.3L120.0 200.0M167.0 55.3L73.0 184.7M167.0 55.3L43.9 144.7M167.0 55.3L43.9 95.3M167.0 55.3L73.0 55.3M196.1 95.3L196.1 144.7M196.1 95.3L167.0 184.7M196.1 95.3L120.0 200.0M196.1 95.3L73.0 184.7M196.1 95.3L43.9 144.7M196.1 95.3L43.9 95.3M196.1 95.3L73.0 55.3M196.1 144.7L167.0 184.7M196.1 144.7L120.0 200.0M196.1 144.7L73.0 184.7M196.1 144.7L43.9 144.7M196.1 144.7L43.9 95.3M196.1 144.7L73.0 55.3M167.0 184.7L120.0 200.0M167.0 184.7L73.0 184.7M167.0 184.7L43.9 144.7M167.0 184.7L43.9 95.3M167.0 184.7L73.0 55.3M120.0 200.0L73.0 184.7M120.0 200.0L43.9 144.7M120.0 200.0L43.9 95.3M120.0 200.0L73.0 55.3M73.0 184.7L43.9 144.7M73.0 184.7L43.9 95.3M73.0 184.7L73.0 55.3M43.9 144.7L43.9 95.3M43.9 144.7L73.0 55.3M43.9 95.3L73.0 55.3" stroke="#7f93b5" stroke-width=".5" stroke-opacity=".5" fill="none"/>
+<path class="chosen" data-sector="energy" d="M73.0 55.3L196.1 144.7" stroke="#ff6a3d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<circle data-star="XOM" cx="120.0" cy="40.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="26.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">XOM</text>
+<circle data-star="CVX" cx="167.0" cy="55.3" r="2.4" fill="#fff"/>
+<text x="178.8" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">CVX</text>
+<circle data-star="COP" cx="196.1" cy="95.3" r="2.4" fill="#fff"/>
+<text x="215.1" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">COP</text>
+<circle data-star="EOG" cx="196.1" cy="144.7" r="4" fill="#fff"/>
+<text x="215.1" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">EOG</text>
+<circle data-star="SLB" cx="167.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="178.8" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">SLB</text>
+<circle data-star="HAL" cx="120.0" cy="200.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="222.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">HAL</text>
+<circle data-star="OXY" cx="73.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="61.2" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">OXY</text>
+<circle data-star="VLO" cx="43.9" cy="144.7" r="2.4" fill="#fff"/>
+<text x="24.9" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">VLO</text>
+<circle data-star="DVN" cx="43.9" cy="95.3" r="2.4" fill="#fff"/>
+<text x="24.9" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">DVN</text>
+<circle data-star="APA" cx="73.0" cy="55.3" r="4" fill="#fff"/>
+<text x="61.2" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">APA</text>
+<text x="120" y="250" text-anchor="middle" font-size="14" font-weight="650">Energía</text>
+</g>
+<g transform="translate(364 20) scale(1.13)">
+<path d="M120.0 40.0L167.0 55.3M120.0 40.0L196.1 95.3M120.0 40.0L196.1 144.7M120.0 40.0L167.0 184.7M120.0 40.0L120.0 200.0M120.0 40.0L73.0 184.7M120.0 40.0L43.9 144.7M120.0 40.0L43.9 95.3M120.0 40.0L73.0 55.3M167.0 55.3L196.1 95.3M167.0 55.3L196.1 144.7M167.0 55.3L167.0 184.7M167.0 55.3L120.0 200.0M167.0 55.3L73.0 184.7M167.0 55.3L43.9 144.7M167.0 55.3L43.9 95.3M167.0 55.3L73.0 55.3M196.1 95.3L196.1 144.7M196.1 95.3L167.0 184.7M196.1 95.3L120.0 200.0M196.1 95.3L73.0 184.7M196.1 95.3L43.9 144.7M196.1 95.3L43.9 95.3M196.1 95.3L73.0 55.3M196.1 144.7L167.0 184.7M196.1 144.7L120.0 200.0M196.1 144.7L73.0 184.7M196.1 144.7L43.9 144.7M196.1 144.7L43.9 95.3M196.1 144.7L73.0 55.3M167.0 184.7L120.0 200.0M167.0 184.7L73.0 184.7M167.0 184.7L43.9 144.7M167.0 184.7L43.9 95.3M167.0 184.7L73.0 55.3M120.0 200.0L73.0 184.7M120.0 200.0L43.9 144.7M120.0 200.0L43.9 95.3M120.0 200.0L73.0 55.3M73.0 184.7L43.9 144.7M73.0 184.7L43.9 95.3M73.0 184.7L73.0 55.3M43.9 144.7L43.9 95.3M43.9 144.7L73.0 55.3M43.9 95.3L73.0 55.3" stroke="#7f93b5" stroke-width=".5" stroke-opacity=".5" fill="none"/>
+<path class="chosen" data-sector="banks" d="M43.9 95.3L167.0 55.3" stroke="#ff6a3d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<circle data-star="JPM" cx="120.0" cy="40.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="26.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">JPM</text>
+<circle data-star="BAC" cx="167.0" cy="55.3" r="4" fill="#fff"/>
+<text x="178.8" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">BAC</text>
+<circle data-star="WFC" cx="196.1" cy="95.3" r="2.4" fill="#fff"/>
+<text x="215.1" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">WFC</text>
+<circle data-star="C" cx="196.1" cy="144.7" r="2.4" fill="#fff"/>
+<text x="215.1" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">C</text>
+<circle data-star="GS" cx="167.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="178.8" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">GS</text>
+<circle data-star="MS" cx="120.0" cy="200.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="222.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">MS</text>
+<circle data-star="USB" cx="73.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="61.2" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">USB</text>
+<circle data-star="PNC" cx="43.9" cy="144.7" r="2.4" fill="#fff"/>
+<text x="24.9" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">PNC</text>
+<circle data-star="TFC" cx="43.9" cy="95.3" r="4" fill="#fff"/>
+<text x="24.9" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">TFC</text>
+<circle data-star="BNY" cx="73.0" cy="55.3" r="2.4" fill="#fff"/>
+<text x="61.2" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">BNY</text>
+<text x="120" y="250" text-anchor="middle" font-size="14" font-weight="650">Bancos</text>
+</g>
+<g transform="translate(684 20) scale(1.13)">
+<path d="M120.0 40.0L167.0 55.3M120.0 40.0L196.1 95.3M120.0 40.0L196.1 144.7M120.0 40.0L167.0 184.7M120.0 40.0L120.0 200.0M120.0 40.0L73.0 184.7M120.0 40.0L43.9 144.7M120.0 40.0L43.9 95.3M120.0 40.0L73.0 55.3M167.0 55.3L196.1 95.3M167.0 55.3L196.1 144.7M167.0 55.3L167.0 184.7M167.0 55.3L120.0 200.0M167.0 55.3L73.0 184.7M167.0 55.3L43.9 144.7M167.0 55.3L43.9 95.3M167.0 55.3L73.0 55.3M196.1 95.3L196.1 144.7M196.1 95.3L167.0 184.7M196.1 95.3L120.0 200.0M196.1 95.3L73.0 184.7M196.1 95.3L43.9 144.7M196.1 95.3L43.9 95.3M196.1 95.3L73.0 55.3M196.1 144.7L167.0 184.7M196.1 144.7L120.0 200.0M196.1 144.7L73.0 184.7M196.1 144.7L43.9 144.7M196.1 144.7L43.9 95.3M196.1 144.7L73.0 55.3M167.0 184.7L120.0 200.0M167.0 184.7L73.0 184.7M167.0 184.7L43.9 144.7M167.0 184.7L43.9 95.3M167.0 184.7L73.0 55.3M120.0 200.0L73.0 184.7M120.0 200.0L43.9 144.7M120.0 200.0L43.9 95.3M120.0 200.0L73.0 55.3M73.0 184.7L43.9 144.7M73.0 184.7L43.9 95.3M73.0 184.7L73.0 55.3M43.9 144.7L43.9 95.3M43.9 144.7L73.0 55.3M43.9 95.3L73.0 55.3" stroke="#7f93b5" stroke-width=".5" stroke-opacity=".5" fill="none"/>
+<path class="chosen" data-sector="staples" d="M196.1 144.7L120.0 200.0M167.0 184.7L167.0 55.3" stroke="#ff6a3d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<circle data-star="KO" cx="120.0" cy="40.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="26.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">KO</text>
+<circle data-star="PEP" cx="167.0" cy="55.3" r="4" fill="#fff"/>
+<text x="178.8" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">PEP</text>
+<circle data-star="PG" cx="196.1" cy="95.3" r="2.4" fill="#fff"/>
+<text x="215.1" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">PG</text>
+<circle data-star="CL" cx="196.1" cy="144.7" r="4" fill="#fff"/>
+<text x="215.1" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">CL</text>
+<circle data-star="KMB" cx="167.0" cy="184.7" r="4" fill="#fff"/>
+<text x="178.8" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">KMB</text>
+<circle data-star="GIS" cx="120.0" cy="200.0" r="4" fill="#fff"/>
+<text x="120.0" y="222.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">GIS</text>
+<circle data-star="MO" cx="73.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="61.2" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">MO</text>
+<circle data-star="PM" cx="43.9" cy="144.7" r="2.4" fill="#fff"/>
+<text x="24.9" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">PM</text>
+<circle data-star="WMT" cx="43.9" cy="95.3" r="2.4" fill="#fff"/>
+<text x="24.9" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">WMT</text>
+<circle data-star="COST" cx="73.0" cy="55.3" r="2.4" fill="#fff"/>
+<text x="61.2" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">COST</text>
+<text x="120" y="250" text-anchor="middle" font-size="14" font-weight="650">Consumo básico</text>
+</g>
+<g transform="translate(44 315) scale(1.13)">
+<path d="M120.0 40.0L167.0 55.3M120.0 40.0L196.1 95.3M120.0 40.0L196.1 144.7M120.0 40.0L167.0 184.7M120.0 40.0L120.0 200.0M120.0 40.0L73.0 184.7M120.0 40.0L43.9 144.7M120.0 40.0L43.9 95.3M120.0 40.0L73.0 55.3M167.0 55.3L196.1 95.3M167.0 55.3L196.1 144.7M167.0 55.3L167.0 184.7M167.0 55.3L120.0 200.0M167.0 55.3L73.0 184.7M167.0 55.3L43.9 144.7M167.0 55.3L43.9 95.3M167.0 55.3L73.0 55.3M196.1 95.3L196.1 144.7M196.1 95.3L167.0 184.7M196.1 95.3L120.0 200.0M196.1 95.3L73.0 184.7M196.1 95.3L43.9 144.7M196.1 95.3L43.9 95.3M196.1 95.3L73.0 55.3M196.1 144.7L167.0 184.7M196.1 144.7L120.0 200.0M196.1 144.7L73.0 184.7M196.1 144.7L43.9 144.7M196.1 144.7L43.9 95.3M196.1 144.7L73.0 55.3M167.0 184.7L120.0 200.0M167.0 184.7L73.0 184.7M167.0 184.7L43.9 144.7M167.0 184.7L43.9 95.3M167.0 184.7L73.0 55.3M120.0 200.0L73.0 184.7M120.0 200.0L43.9 144.7M120.0 200.0L43.9 95.3M120.0 200.0L73.0 55.3M73.0 184.7L43.9 144.7M73.0 184.7L43.9 95.3M73.0 184.7L73.0 55.3M43.9 144.7L43.9 95.3M43.9 144.7L73.0 55.3M43.9 95.3L73.0 55.3" stroke="#7f93b5" stroke-width=".5" stroke-opacity=".5" fill="none"/>
+<path class="chosen" data-sector="utilities" d="M73.0 184.7L196.1 144.7M120.0 40.0L43.9 144.7M120.0 40.0L196.1 95.3M43.9 144.7L73.0 55.3" stroke="#ff6a3d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<circle data-star="NEE" cx="120.0" cy="40.0" r="4" fill="#fff"/>
+<text x="120.0" y="26.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">NEE</text>
+<circle data-star="DUK" cx="167.0" cy="55.3" r="2.4" fill="#fff"/>
+<text x="178.8" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">DUK</text>
+<circle data-star="SO" cx="196.1" cy="95.3" r="4" fill="#fff"/>
+<text x="215.1" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">SO</text>
+<circle data-star="AEP" cx="196.1" cy="144.7" r="4" fill="#fff"/>
+<text x="215.1" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">AEP</text>
+<circle data-star="D" cx="167.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="178.8" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">D</text>
+<circle data-star="EXC" cx="120.0" cy="200.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="222.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">EXC</text>
+<circle data-star="XEL" cx="73.0" cy="184.7" r="4" fill="#fff"/>
+<text x="61.2" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">XEL</text>
+<circle data-star="ED" cx="43.9" cy="144.7" r="4" fill="#fff"/>
+<text x="24.9" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">ED</text>
+<circle data-star="PEG" cx="43.9" cy="95.3" r="2.4" fill="#fff"/>
+<text x="24.9" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">PEG</text>
+<circle data-star="WEC" cx="73.0" cy="55.3" r="4" fill="#fff"/>
+<text x="61.2" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">WEC</text>
+<text x="120" y="250" text-anchor="middle" font-size="14" font-weight="650">Eléctricas</text>
+</g>
+<g transform="translate(364 315) scale(1.13)">
+<path d="M120.0 40.0L167.0 55.3M120.0 40.0L196.1 95.3M120.0 40.0L196.1 144.7M120.0 40.0L167.0 184.7M120.0 40.0L120.0 200.0M120.0 40.0L73.0 184.7M120.0 40.0L43.9 144.7M120.0 40.0L43.9 95.3M120.0 40.0L73.0 55.3M167.0 55.3L196.1 95.3M167.0 55.3L196.1 144.7M167.0 55.3L167.0 184.7M167.0 55.3L120.0 200.0M167.0 55.3L73.0 184.7M167.0 55.3L43.9 144.7M167.0 55.3L43.9 95.3M167.0 55.3L73.0 55.3M196.1 95.3L196.1 144.7M196.1 95.3L167.0 184.7M196.1 95.3L120.0 200.0M196.1 95.3L73.0 184.7M196.1 95.3L43.9 144.7M196.1 95.3L43.9 95.3M196.1 95.3L73.0 55.3M196.1 144.7L167.0 184.7M196.1 144.7L120.0 200.0M196.1 144.7L73.0 184.7M196.1 144.7L43.9 144.7M196.1 144.7L43.9 95.3M196.1 144.7L73.0 55.3M167.0 184.7L120.0 200.0M167.0 184.7L73.0 184.7M167.0 184.7L43.9 144.7M167.0 184.7L43.9 95.3M167.0 184.7L73.0 55.3M120.0 200.0L73.0 184.7M120.0 200.0L43.9 144.7M120.0 200.0L43.9 95.3M120.0 200.0L73.0 55.3M73.0 184.7L43.9 144.7M73.0 184.7L43.9 95.3M73.0 184.7L73.0 55.3M43.9 144.7L43.9 95.3M43.9 144.7L73.0 55.3M43.9 95.3L73.0 55.3" stroke="#7f93b5" stroke-width=".5" stroke-opacity=".5" fill="none"/>
+<path class="chosen" data-sector="health" d="" stroke="#ff6a3d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<circle data-star="JNJ" cx="120.0" cy="40.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="26.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">JNJ</text>
+<circle data-star="PFE" cx="167.0" cy="55.3" r="2.4" fill="#fff"/>
+<text x="178.8" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">PFE</text>
+<circle data-star="MRK" cx="196.1" cy="95.3" r="2.4" fill="#fff"/>
+<text x="215.1" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">MRK</text>
+<circle data-star="LLY" cx="196.1" cy="144.7" r="2.4" fill="#fff"/>
+<text x="215.1" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">LLY</text>
+<circle data-star="BMY" cx="167.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="178.8" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">BMY</text>
+<circle data-star="AMGN" cx="120.0" cy="200.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="222.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">AMGN</text>
+<circle data-star="GILD" cx="73.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="61.2" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">GILD</text>
+<circle data-star="ABT" cx="43.9" cy="144.7" r="2.4" fill="#fff"/>
+<text x="24.9" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">ABT</text>
+<circle data-star="MDT" cx="43.9" cy="95.3" r="2.4" fill="#fff"/>
+<text x="24.9" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">MDT</text>
+<circle data-star="UNH" cx="73.0" cy="55.3" r="2.4" fill="#fff"/>
+<text x="61.2" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">UNH</text>
+<text x="120" y="250" text-anchor="middle" font-size="14" font-weight="650">Salud</text>
+</g>
+<g transform="translate(684 315) scale(1.13)">
+<path d="M120.0 40.0L167.0 55.3M120.0 40.0L196.1 95.3M120.0 40.0L196.1 144.7M120.0 40.0L167.0 184.7M120.0 40.0L120.0 200.0M120.0 40.0L73.0 184.7M120.0 40.0L43.9 144.7M120.0 40.0L43.9 95.3M120.0 40.0L73.0 55.3M167.0 55.3L196.1 95.3M167.0 55.3L196.1 144.7M167.0 55.3L167.0 184.7M167.0 55.3L120.0 200.0M167.0 55.3L73.0 184.7M167.0 55.3L43.9 144.7M167.0 55.3L43.9 95.3M167.0 55.3L73.0 55.3M196.1 95.3L196.1 144.7M196.1 95.3L167.0 184.7M196.1 95.3L120.0 200.0M196.1 95.3L73.0 184.7M196.1 95.3L43.9 144.7M196.1 95.3L43.9 95.3M196.1 95.3L73.0 55.3M196.1 144.7L167.0 184.7M196.1 144.7L120.0 200.0M196.1 144.7L73.0 184.7M196.1 144.7L43.9 144.7M196.1 144.7L43.9 95.3M196.1 144.7L73.0 55.3M167.0 184.7L120.0 200.0M167.0 184.7L73.0 184.7M167.0 184.7L43.9 144.7M167.0 184.7L43.9 95.3M167.0 184.7L73.0 55.3M120.0 200.0L73.0 184.7M120.0 200.0L43.9 144.7M120.0 200.0L43.9 95.3M120.0 200.0L73.0 55.3M73.0 184.7L43.9 144.7M73.0 184.7L43.9 95.3M73.0 184.7L73.0 55.3M43.9 144.7L43.9 95.3M43.9 144.7L73.0 55.3M43.9 95.3L73.0 55.3" stroke="#7f93b5" stroke-width=".5" stroke-opacity=".5" fill="none"/>
+<path class="chosen" data-sector="industrials" d="M167.0 184.7L120.0 200.0" stroke="#ff6a3d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+<circle data-star="CAT" cx="120.0" cy="40.0" r="2.4" fill="#fff"/>
+<text x="120.0" y="26.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">CAT</text>
+<circle data-star="DE" cx="167.0" cy="55.3" r="2.4" fill="#fff"/>
+<text x="178.8" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">DE</text>
+<circle data-star="EMR" cx="196.1" cy="95.3" r="2.4" fill="#fff"/>
+<text x="215.1" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">EMR</text>
+<circle data-star="ITW" cx="196.1" cy="144.7" r="2.4" fill="#fff"/>
+<text x="215.1" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">ITW</text>
+<circle data-star="PH" cx="167.0" cy="184.7" r="4" fill="#fff"/>
+<text x="178.8" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">PH</text>
+<circle data-star="ETN" cx="120.0" cy="200.0" r="4" fill="#fff"/>
+<text x="120.0" y="222.0" text-anchor="middle" font-size="10.5" fill="#b9c6da">ETN</text>
+<circle data-star="UPS" cx="73.0" cy="184.7" r="2.4" fill="#fff"/>
+<text x="61.2" y="203.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">UPS</text>
+<circle data-star="FDX" cx="43.9" cy="144.7" r="2.4" fill="#fff"/>
+<text x="24.9" y="154.3" text-anchor="middle" font-size="10.5" fill="#b9c6da">FDX</text>
+<circle data-star="UNP" cx="43.9" cy="95.3" r="2.4" fill="#fff"/>
+<text x="24.9" y="93.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">UNP</text>
+<circle data-star="CSX" cx="73.0" cy="55.3" r="2.4" fill="#fff"/>
+<text x="61.2" y="44.7" text-anchor="middle" font-size="10.5" fill="#b9c6da">CSX</text>
+<text x="120" y="250" text-anchor="middle" font-size="14" font-weight="650">Industria</text>
+</g>
+<text x="500" y="638" text-anchor="middle" font-size="17">270 parejas posibles. En naranja, las 9 elegidas en el primer semestre de 2020.</text>
+</svg>

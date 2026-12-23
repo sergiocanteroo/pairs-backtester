@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" font-family="'Iowan Old Style', Charter, 'Palatino Linotype', Palatino, Georgia, serif" fill="#14213a">
+<title>¿Se puede elegir mejor que el azar? {{ portfolios.total | number(0) }} carteras elegidas al azar, de peor a mejor, y la nuestra: {{ portfolios.as_good }} quedaron igual o mejor.</title>
+<style>
+  .g { transform-origin: 0 {{ portfolios.base }}px; animation: grow .7s cubic-bezier(.2,.7,.2,1) backwards }
+  .ours { transform-origin: 0 -60px; animation: grow .8s cubic-bezier(.2,.7,.2,1) 2s backwards }
+  .late { animation: show .8s 2.6s backwards }
+  @keyframes grow { from { transform: scaleY(0) } }
+  @keyframes show { from { opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { .g, .ours, .late { animation: none } }
+</style>
+<rect width="1000" height="560" fill="#eef2f6"/>
+<text x="40" y="78" font-size="50" letter-spacing="-1">¿Se puede elegir</text>
+<text x="40" y="132" font-size="50" letter-spacing="-1">mejor que el azar?</text>
+<g transform="translate(0 130)" stroke="#8a9bb4" stroke-width=".62" fill="none">
+{% for d in portfolios.groups %}
+<path class="g" style="animation-delay:{{ (loop.index0 * 0.035) | round(3) }}s" d="{{ d }}"/>
+{% endfor %}
+</g>
+<g transform="translate(0 130)">
+<path class="ours" d="M{{ portfolios.x }} 60V{{ portfolios.y }}" stroke="#e03c14" stroke-width="3.5"/>
+<g class="late" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<text x="{{ portfolios.x + 14 }}" y="72" font-size="19" font-weight="650">Nuestra cartera,</text>
+<text x="{{ portfolios.x + 14 }}" y="96" font-size="19" font-weight="650">elegida con estadística</text>
+<text x="40" y="{{ portfolios.base - 18 }}" font-size="17">{{ portfolios.worse }} al azar quedaron peor</text>
+<text x="960" y="{{ portfolios.base + 32 }}" font-size="17" text-anchor="end">{{ portfolios.as_good }} al azar quedaron igual o mejor</text>
+<text x="960" y="408" font-size="14" text-anchor="end" fill="#50607a">Cada línea es una cartera, de peor a mejor. Hacia arriba gana, hacia abajo pierde.</text>
+</g>
+</g>
+</svg>

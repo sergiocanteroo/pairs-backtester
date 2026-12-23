@@ -98,3 +98,11 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 ## Estado final (2026-12-23)
 - **Hecho:** Tareas 1 a 8 y los cuatro puntos de control, en la rama `main`.
 - **Pendiente:** nada. El paso 5 de la Tarea 7 sigue sin marcar porque solo se usa si aparece un fallo real del código.
+
+## Historia visual (2026-12-23)
+- **Qué es:** `reports/historia.html` y tres imágenes SVG para el README, porque GitHub no muestra HTML. Las genera `pairs report` (`story.py`) a partir de `results/`.
+- **Alcance:** no cambia ningún cálculo, parámetro ni resultado.
+- **Única imagen inventada:** el ejemplo de una pareja, rotulado como tal, porque los precios de Yahoo no se publican.
+- **Texto ligado al veredicto:** está escrito para «no concluyente». Con otro veredicto, `pairs report` no genera la historia.
+- **Cifra nueva:** de las 113 parejas elegidas en las 13 primeras ventanas de la reserva, 24 volvieron a salir en la siguiente. Se calcula con `windows` de `results/holdout.json`.
+- **`equity.svg`** cambia de colores para ir a juego; los datos son los mismos.

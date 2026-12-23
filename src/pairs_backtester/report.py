@@ -13,6 +13,8 @@ NO_TRADES = "sin operaciones"
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 DEV_COLOR, HOLDOUT_COLOR, PLACEBO_COLOR = "#8a8a8a", "#257de0", "#c3c8ce"
 POSITIVE_TINT, NEGATIVE_TINT = (132, 185, 243), (243, 154, 154)
+# The README chart matches the other README images, not the report.
+README_PAPER, README_OURS, README_GRID = "#eef2f6", "#e03c14", "#cfd8e3"
 FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
 
 HEADLINES = {
@@ -248,11 +250,11 @@ def _equity_svg(dev: dict, holdout: dict) -> str:
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
         f'font-family="{FONT}" font-size="13" fill="{MUTED}">',
         "<title>Valor de 100 invertidos al inicio de cada periodo, neto de costes</title>",
-        f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+        f'<rect width="{width}" height="{height}" fill="{README_PAPER}"/>',
     ]
     for value in np.arange(low, high + 1, 2):
         parts.append(
-            f'<path d="M{left} {y(value):.1f}H{width - right}" stroke="{GRID}" fill="none"/>'
+            f'<path d="M{left} {y(value):.1f}H{width - right}" stroke="{README_GRID}" fill="none"/>'
         )
         parts.append(text(left - 8, y(value) + 4, f"{value:.0f}", 'text-anchor="end"'))
     for year in range(first.year, last.year + 1, 2):
@@ -261,7 +263,7 @@ def _equity_svg(dev: dict, holdout: dict) -> str:
     boundary = x(curves[1].index[0])
     parts.append(f'<path d="M{boundary:.1f} {top}V{height - bottom}" stroke="{MUTED}"/>')
     for label, curve, color in zip(
-        ("Desarrollo", "Reserva"), curves, (DEV_COLOR, HOLDOUT_COLOR), strict=True
+        ("Desarrollo", "Reserva"), curves, (DEV_COLOR, README_OURS), strict=True
     ):
         points = pd.concat([curve.iloc[::5], curve.iloc[-1:]])
         path = " ".join(f"{x(d):.1f},{y(v):.1f}" for d, v in points.items())

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Se puede elegir mejor que el azar?</title>
+<meta name="description" content="Una estrategia de bolsa frente a {{ portfolios.total | number(0) }} carteras elegidas al azar.">
+<style>
+  :root {
+    --paper: #eef2f6; --ink: #14213a; --soft: #50607a; --line: #8a9bb4; --hair: #cfd8e3; --ours: #e03c14;
+    --serif: 'Iowan Old Style', Charter, 'Palatino Linotype', Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --edge: max(1.25rem, calc((100vw - 72rem) / 2));
+  }
+  * { box-sizing: border-box; margin: 0 }
+  body { background: var(--paper); color: var(--ink); font: 1.1875rem/1.6 var(--serif); -webkit-text-size-adjust: 100%; overflow-x: hidden }
+  h1, h2 { font-weight: 400; letter-spacing: -.02em; line-height: 1.06; text-wrap: balance }
+  h1 { font-size: clamp(2.75rem, 6.4vw, 5.75rem) }
+  h2 { font-size: clamp(2rem, 3.8vw, 3.25rem) }
+  p { max-width: 38rem; text-wrap: pretty }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+  a:focus-visible, input:focus-visible { outline: 3px solid var(--ours); outline-offset: 4px }
+  svg { display: block; font-family: var(--sans) }
+  .label { font: 500 1rem/1.35 var(--sans) }
+  .label b { font-weight: 650 }
+  .note { font: .9375rem/1.5 var(--sans); color: var(--soft) }
+  .chart { position: relative }
+  .chart > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible }
+  .chart > .label { position: absolute }
+
+  .hero { position: relative; height: max(46rem, 100svh); overflow: hidden }
+  .hero header { position: absolute; z-index: 1; left: var(--edge); top: clamp(2rem, 7vh, 5rem); max-width: 46rem }
+  .hero header p { margin-top: 1.25rem; max-width: 25rem }
+  .thousand { position: absolute; inset: 24% 0 4.5rem; touch-action: pan-y }
+  .thousand .worse { left: var(--edge); bottom: calc(100% - var(--base) + .75rem) }
+  .thousand .better { right: var(--edge); top: calc(var(--base) + 1rem); text-align: right }
+  .thousand .name { left: calc(var(--x) + 1rem); top: 14%; max-width: 13rem }
+  .readout { position: absolute; left: var(--edge); right: var(--edge); bottom: 1.5rem }
+  .cursor { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink); opacity: 0; pointer-events: none }
+
+  .g { transform-origin: 0 {{ portfolios.base }}px; animation: grow .7s cubic-bezier(.2,.7,.2,1) backwards }
+  .ours { transform-origin: 0 {{ (0.14 * 400) | round(1) }}px; animation: grow .8s cubic-bezier(.2,.7,.2,1) 2s backwards }
+  .late { animation: show .8s 2.6s backwards }
+  @keyframes grow { from { transform: scaleY(0) } }
+  @keyframes show { from { opacity: 0 } }
+  @media (prefers-reduced-motion: reduce) { .g, .ours, .late { animation: none } }
+
+  section { padding: clamp(4.5rem, 10vw, 9rem) var(--edge) }
+  section > p { margin-top: 1.5rem }
+  .pair { height: clamp(20rem, 38vw, 30rem); margin: 4rem 6rem 1.5rem 0 }
+  .pair .open { right: calc(100% - var(--open) + .75rem); top: 0; text-align: right; max-width: 17rem }
+  .pair .close { left: calc(var(--close) + .75rem); top: 0; max-width: 17rem }
+  .pair .end { left: calc(100% + .75rem); transform: translateY(-50%); white-space: nowrap }
+
+  .night { background: var(--ink); color: #e4eaf3 }
+  .night .note { color: #b9c6da }
+  .sky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1rem; margin: 3.5rem 0 2.5rem }
+  .sky figure { text-align: center }
+  .sky svg { width: 100%; max-width: 21rem; margin: 0 auto }
+  .control { display: grid; gap: .75rem; max-width: 38rem }
+  .control output { font: 650 1.25rem/1.3 var(--sans); font-variant-numeric: tabular-nums }
+  input[type=range] { width: 100%; height: 2rem; accent-color: #ff6a3d; cursor: pointer }
+
+  .curve { height: clamp(18rem, 36vw, 28rem); margin: 4rem 5rem 3.5rem 3rem; touch-action: pan-y }
+  .curve i { position: absolute; left: 0; right: 0; border-top: 1px solid var(--hair) }
+  .curve i.start { border-top: 1.5px solid var(--ink) }
+  .curve i span { position: absolute; right: calc(100% + .75rem); transform: translateY(-50%); font: normal .9375rem var(--sans); color: var(--soft) }
+  .curve .year { position: absolute; top: calc(100% + .75rem); font: .9375rem var(--sans); color: var(--soft) }
+  .curve .end { left: calc(100% + .6rem); transform: translateY(-50%); font-size: 1.5rem; font-weight: 650 }
+
+  .verdict h2 { font-size: clamp(3rem, 9vw, 8rem) }
+  .verdict div { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 2rem 4rem; margin-top: 2.5rem }
+  footer { padding: 0 var(--edge) 4rem }
+
+  @media (max-width: 760px) {
+    body { font-size: 1.0625rem }
+    .hero { height: auto; padding-top: 2.5rem }
+    .hero header { position: static; padding: 0 var(--edge) }
+    .thousand { position: relative; inset: auto; height: 27rem; margin-top: 1rem }
+    .thousand .worse { max-width: 8rem }
+    .thousand .better { max-width: 9rem }
+    .thousand .name { top: 6% }
+    .readout { position: static; padding: 1.25rem var(--edge) 0 }
+    .label { font-size: .9375rem }
+    .pair { margin: 8rem 0 1.5rem }
+    .pair .open, .pair .close { top: auto; bottom: calc(100% + .5rem); max-width: none; width: 46% }
+    .pair .open { left: 0; right: auto; text-align: left }
+    .pair .close { left: 54% }
+    .pair .end { left: auto; right: 0; transform: none }
+    .pair .end.a { top: auto !important; bottom: -.25rem; right: 5.5rem }
+    .pair .end.b { top: auto !important; bottom: -.25rem }
+    .sky { grid-template-columns: 1fr 1fr; gap: 1.5rem .25rem; margin-inline: -.75rem }
+    .curve { margin: 3rem 3rem 3.5rem 2.25rem }
+    .curve .end { font-size: 1.125rem }
+    .curve .year:nth-of-type(even) { display: none }
+  }
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <header>
+    <h1>¿Se puede elegir mejor que el azar?</h1>
+    <p>Elegimos parejas de acciones con una prueba estadística clásica. Después repartimos {{ portfolios.total | number(0) }} carteras al azar y las pusimos a competir.</p>
+  </header>
+  <div class="chart thousand" id="thousand" style="--x:{{ portfolios.x / 10 }}%;--base:{{ portfolios.base / 4 }}%">
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="none" role="img" aria-label="{{ portfolios.total | number(0) }} carteras al azar ordenadas de peor a mejor. La nuestra queda hacia la mitad: {{ portfolios.worse }} quedaron peor y {{ portfolios.as_good }}, igual o mejor.">
+      <g stroke="#8a9bb4" stroke-width=".62" fill="none">
+      {% for d in portfolios.groups %}
+        <path class="g" style="animation-delay:{{ (loop.index0 * 0.035) | round(3) }}s" d="{{ d }}"/>
+      {% endfor %}
+      </g>
+      <path class="ours" d="M{{ portfolios.x }} 56V{{ portfolios.y }}" stroke="#e03c14" stroke-width="4" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="cursor"></span>
+    <p class="label name late"><b>Nuestra cartera, elegida con estadística</b></p>
+    <p class="label worse late">{{ portfolios.worse }} al azar quedaron peor</p>
+    <p class="label better late">{{ portfolios.as_good }} al azar quedaron igual o mejor</p>
+  </div>
+  <p class="note readout" id="readout">Cada línea es una cartera, de peor a mejor. Hacia arriba gana y hacia abajo pierde, según el riesgo que asumió.</p>
+</div>
+
+<section>
+  <h2>La idea: lo que se separa, vuelve</h2>
+  <p>Hay acciones que suelen moverse juntas, como dos bancos parecidos. Si un día se separan, apuestas a que volverán a juntarse. Que la bolsa suba o baje importa poco: cuenta la distancia entre las dos.</p>
+  <div class="chart pair" style="--open:{{ example.open.x / 10 }}%;--close:{{ example.close.x / 10 }}%">
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" stroke-linejoin="round" role="img" aria-label="Dos precios que se mueven juntos, se separan y vuelven a juntarse.">
+{% include "pair_marks.j2" %}
+    </svg>
+    <p class="label open"><b>Se separan.</b> Compras la barata y vendes la cara.</p>
+    <p class="label close"><b>Se juntan.</b> Cierras y ganas la diferencia.</p>
+    <p class="label end a" style="top:{{ example.end.a / 4 - 3 }}%"><b>Acción A</b></p>
+    <p class="label end b" style="top:{{ example.end.b / 4 + 3 }}%;color:var(--soft)"><b>Acción B</b></p>
+  </div>
+  <p class="note">Ejemplo inventado para explicar la idea. El resto de la página usa resultados reales.</p>
+</section>
+
+<section class="night">
+  <h2>La elección: de {{ sky.possible }} parejas, {{ holdout.config.max_pairs }} como máximo</h2>
+  <p>Cada punto es una de las {{ sky.stocks }} grandes empresas de EE. UU. que estudiamos, y cada hilo, una pareja posible. Cada seis meses, la estadística señala las que mejor han vuelto a juntarse en los dos años anteriores.</p>
+  <div class="sky">
+  {% for sector in sky.sectors %}
+    <figure>
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+{% include "sector_marks.j2" %}
+      </svg>
+      <figcaption class="label">{{ sector.name }}</figcaption>
+    </figure>
+  {% endfor %}
+  </div>
+  <div class="control">
+    <output id="window" for="time">{{ sky.windows[0].label }}: {{ sky.windows[0].count }} parejas</output>
+    <input id="time" type="range" min="0" max="{{ sky.windows | length - 1 }}" value="0" aria-label="Semestre">
+    <p class="note">Mueve el control para avanzar en el tiempo.</p>
+  </div>
+  <p>Las parejas cambian casi por completo: de {{ sky.repeatable }} elegidas, solo {{ sky.repeated }} volvieron a salir en el semestre siguiente. Si fueran relaciones duraderas, cabría esperar que se repitieran más.</p>
+</section>
+
+<section>
+  <h2>La prueba: siete años bajo llave</h2>
+  <p>Diseñamos la estrategia con datos de {{ dev.period[0][:4] }} a {{ dev.period[1][:4] }} y reservamos los de {{ first_year }} a {{ last_year }}. Los abrimos una sola vez, con las reglas ya escritas. Esto les pasó a 100 dólares, después de pagar costes.</p>
+  <div class="chart curve" id="curve">
+    {% for line in curve.grid %}
+    <i{% if line.value == 100 %} class="start"{% endif %} style="top:{{ line.top | round(2) }}%"><span>{{ line.value }}</span></i>
+    {% endfor %}
+    <svg viewBox="0 0 1000 400" preserveAspectRatio="none" fill="none" role="img" aria-label="Valor de 100 dólares entre {{ first_year }} y {{ last_year }}: termina en {{ curve.last | number(0) }}.">
+      <path d="{{ curve.path }}" stroke="#e03c14" stroke-width="2.25" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="cursor"></span>
+    {% for mark in curve.years %}
+    <span class="year" style="left:{{ mark.left | round(2) }}%">{{ mark.year }}</span>
+    {% endfor %}
+    <p class="label end" style="top:{{ curve.last_top | round(2) }}%">{{ curve.last | number(0) }}</p>
+  </div>
+  <p class="note" id="value">El eje va de {{ curve.low | number(0) }} a {{ curve.high | number(0) }} para que se vean los movimientos.</p>
+  <p>Ganó en {{ wins }} de {{ holdout.metrics.trades }} operaciones. Casi como lanzar una moneda.</p>
+</section>
+
+<section class="verdict">
+  <h2>No concluyente</h2>
+  <div>
+    <p>Elegir con estadística no se distinguió de elegir al azar: {{ portfolios.as_good }} de {{ portfolios.total | number(0) }} carteras al azar lo hicieron igual o mejor.</p>
+    <p>Eso no demuestra que la idea no funcione. Los datos encajan tanto con una pequeña ganancia como con una pequeña pérdida, y lo honesto es decirlo así.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <p class="label"><a href="index.html">Ver el informe completo</a></p>
+  <p class="note" style="margin-top:1.5rem">Solo se estudiaron empresas que siguen existiendo hoy, lo que puede mejorar los resultados. Es una sola estrategia, no todo el trading de pares. No es una recomendación de inversión.</p>
+</footer>
+<script type="application/json" id="data">{{ data }}</script>
+<script>
+  const data = JSON.parse(document.getElementById('data').textContent)
+  const decimal = (value, digits) => value.toFixed(digits).replace('-', '−').replace('.', ',')
+
+  const whole = value => value.toLocaleString('es-ES', { useGrouping: 'always' })
+
+  // Shows the value under the pointer and restores the caption when it leaves.
+  function explore(chart, caption, count, describe) {
+    const cursor = chart.querySelector('.cursor'), original = caption.textContent
+    chart.addEventListener('pointermove', event => {
+      const box = chart.getBoundingClientRect()
+      const share = Math.min(Math.max((event.clientX - box.left) / box.width, 0), 1)
+      cursor.style.left = 100 * share + '%'
+      cursor.style.opacity = .5
+      caption.textContent = describe(Math.min(Math.floor(share * count), count - 1))
+    })
+    for (const name of ['pointerleave', 'pointercancel']) chart.addEventListener(name, () => {
+      cursor.style.opacity = 0
+      caption.textContent = original
+    })
+  }
+
+  explore(document.getElementById('thousand'), document.getElementById('readout'), data.portfolios.length, i =>
+    `${i === data.ours ? 'Nuestra cartera' : 'Cartera al azar'}: puesto ${whole(i + 1)} de ${whole(data.portfolios.length)}, de peor a mejor. Resultado según su riesgo (Sharpe): ${decimal(data.portfolios[i], 2)}`)
+
+  explore(document.getElementById('curve'), document.getElementById('value'), data.curve.values.length, i =>
+    `${data.curve.dates[i].split('-').reverse().join('/')}: ${decimal(data.curve.values[i], 1)} dólares`)
+
+  document.getElementById('time').addEventListener('input', event => {
+    const chosen = data.windows[event.target.value], lit = new Set(chosen.lit)
+    document.getElementById('window').textContent = `${chosen.label}: ${chosen.count} parejas`
+    event.target.setAttribute('aria-valuetext', chosen.label)
+    for (const path of document.querySelectorAll('.chosen')) path.setAttribute('d', chosen.paths[path.dataset.sector])
+    for (const star of document.querySelectorAll('[data-star]')) star.setAttribute('r', lit.has(star.dataset.star) ? 4 : 2.4)
+  })
+</script>
+</body>
+</html>

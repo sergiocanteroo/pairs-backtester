@@ -1,0 +1,6 @@
+<path d="{{ sector.web }}" stroke="#7f93b5" stroke-width=".5" stroke-opacity=".5" fill="none"/>
+<path class="chosen" data-sector="{{ sector.key }}" d="{{ sky.windows[0].paths[sector.key] }}" stroke="#ff6a3d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+{% for star in sector.stars %}
+<circle data-star="{{ star.name }}" cx="{{ star.x | round(1) }}" cy="{{ star.y | round(1) }}" r="{{ 4 if star.name in sky.windows[0].lit else 2.4 }}" fill="#fff"/>
+<text x="{{ star.tx | round(1) }}" y="{{ star.ty | round(1) }}" text-anchor="middle" font-size="10.5" fill="#b9c6da">{{ star.name }}</text>
+{% endfor %}

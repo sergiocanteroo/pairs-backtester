@@ -2,7 +2,11 @@
 
 *[English summary below](#english-summary)*
 
+![Mil carteras elegidas al azar, ordenadas de peor a mejor, y la nuestra en color. Queda hacia la mitad: 462 quedaron peor y 538 quedaron igual o mejor.](reports/mil-carteras.svg)
+
 El trading de pares compra una acción y vende en corto otra parecida cuando sus precios se separan, esperando que vuelvan a juntarse. La **cointegración** es la prueba estadística clásica para decidir qué parejas usar. Este proyecto mide si elegir así aporta algo **después de costes y en años que no se usaron para diseñar la estrategia**.
+
+![Ejemplo inventado: dos acciones se mueven juntas, se separan y vuelven a juntarse. Al separarse se compra la barata y se vende la cara; al juntarse se cierra.](reports/una-pareja.svg)
 
 ## Respuesta: no concluyente
 
@@ -23,9 +27,16 @@ En la reserva (2020-2026), la estrategia perdió un 0,30 % al año después de c
 - **El placebo no nota la diferencia.** De 1.000 carteras con pares al azar, mismas reglas y mismos costes, 538 igualaron o superaron a la nuestra.
 - **Los costes no son la única causa.** Incluso sin coste de operar, el Sharpe de la reserva fue −0,03.
 
-El informe completo está en [`reports/index.html`](reports/index.html): descárgalo y ábrelo en el navegador, sin servidor ni internet.
+Hay dos páginas para ver el resultado. Descárgalas y ábrelas en el navegador, sin servidor ni internet:
+
+- [`reports/historia.html`](reports/historia.html): la historia en imágenes, interactiva y sin tecnicismos.
+- [`reports/index.html`](reports/index.html): el informe completo, con todas las cifras.
 
 ## Método en cinco pasos
+
+![Las 270 parejas posibles entre 60 acciones de seis sectores, dibujadas como una constelación. En naranja, las 9 elegidas en el primer semestre de 2020.](reports/constelacion.svg)
+
+Las parejas elegidas cambian casi por completo cada semestre: de 113, solo 24 volvieron a salir en el siguiente.
 
 1. **Datos.** 60 acciones grandes de EE. UU. en seis sectores, con precios diarios ajustados de Yahoo Finance. Solo se emparejan dentro de su sector: 270 pares posibles.
 2. **Elegir.** Con los 504 días de bolsa anteriores se aplica el test de Engle-Granger a cada par. Se eligen 10 como máximo.
@@ -42,7 +53,7 @@ Hace falta [uv](https://docs.astral.sh/uv/).
 ```bash
 uv sync
 uv run pytest -q       # no usa internet
-uv run pairs report    # rehace el informe con los resultados guardados
+uv run pairs report    # rehace las páginas y las imágenes con los resultados guardados
 ```
 
 Para repetirlo desde los datos:
