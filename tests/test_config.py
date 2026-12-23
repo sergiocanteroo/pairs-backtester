@@ -27,3 +27,10 @@ def test_hash_covers_validation_settings(monkeypatch, name):
     before = config_hash(StrategyConfig())
     monkeypatch.setattr(config, name, 7, raising=False)
     assert config_hash(StrategyConfig()) != before
+
+
+def test_hash_covers_sector_order(monkeypatch):
+    """The placebo draws pairs by position, so reordering the sectors changes its portfolios."""
+    before = config_hash(StrategyConfig())
+    monkeypatch.setattr(config, "SECTORS", dict(reversed(SECTORS.items())))
+    assert config_hash(StrategyConfig()) != before

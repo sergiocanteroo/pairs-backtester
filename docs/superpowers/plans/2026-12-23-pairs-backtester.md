@@ -382,8 +382,8 @@ def test_bootstrap_reproducible_and_ordered():
 
 **Files:** Create `results/holdout.json`, `results/holdout_lock.json`
 
-- [ ] **Step 1:** Si el código cambió después de la revisión de la Tarea 6, pedir otra a `quant-reviewer` sobre esos cambios. Corregir lo que afecte al resultado con un test por fallo.
-- [ ] **Step 2:** `uv run pytest && uv run ruff check .` → todo correcto. Commit y etiqueta `pre-holdout`.
+- [x] **Step 1:** Si el código cambió después de la revisión de la Tarea 6, pedir otra a `quant-reviewer` sobre esos cambios. Corregir lo que afecte al resultado con un test por fallo.
+- [x] **Step 2:** `uv run pytest && uv run ruff check .` → todo correcto. Commit y etiqueta `pre-holdout`.
 - [ ] **Step 3:** Parar y pedir a Sergio que escriba `/abrir-reserva`. Ese comando ejecuta la reserva y guarda el commit.
 - [ ] **Step 4:** Comprobar que el commit `results: record holdout run` contiene los dos archivos.
 - [ ] **Step 5:** Si después aparece un fallo real del código: test que lo reproduzca, corrección, y publicar el resultado anterior y el nuevo con la explicación. Sergio archiva a mano el cerrojo y el resultado antiguos en `results/archive/`; no se borran.

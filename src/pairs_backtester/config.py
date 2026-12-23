@@ -54,7 +54,8 @@ def config_hash(cfg: StrategyConfig) -> str:
     """SHA-256 of everything that defines the experiment, including how it is validated."""
     content = {
         "strategy": asdict(cfg),
-        "sectors": SECTORS,
+        # As a list, because sorting the keys would hide a change of order.
+        "sectors": list(SECTORS.items()),
         "benchmark": BENCHMARK,
         "download_start": DOWNLOAD_START,
         "data_end": DATA_END,

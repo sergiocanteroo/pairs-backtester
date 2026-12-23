@@ -74,7 +74,12 @@ Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
 
 - **Revisión de `quant-reviewer`:** ningún fallo en las cifras de desarrollo y uno en el cerrojo. La semilla, las muestras y el bloque del bootstrap, el número de placebos y los escenarios de coste no entraban en la huella: se podía repetir la reserva cambiándolos y alterar el veredicto. Ahora están en `config.py` y en la huella, con tests que fallaban antes del cambio. Al repetir `pairs dev` solo cambió `config_hash`.
 
+## Tarea 7, antes de abrir la reserva
+- **Punto de control B aprobado por Sergio (2026-12-23),** con los parámetros congelados como están en el diseño.
+- **Segunda revisión de `quant-reviewer`:** el hueco del cerrojo quedó cerrado y no hay fallos en el recorrido de `pairs holdout`. Encontró otro resquicio menor: el orden de los sectores cambia el sorteo del placebo y no entraba en la huella. Ya entra, con un test que fallaba antes. Al repetir `pairs dev` solo cambió `config_hash`.
+- **Datos:** la huella de `data/prices.parquet` coincide con la de `results/dev.json` y `results/data_quality.json`.
+
 ## Estado al cerrar la sesión (2026-12-23)
-- **Hecho:** Tareas 1 a 6, en la rama `build-backtester`. Punto de control A aprobado por Sergio.
-- **Siguiente:** punto de control B, pendiente de Sergio. La Tarea 7 no está empezada y la reserva no se ha abierto.
-- **Dudas abiertas para Sergio:** ninguna que cambie el diseño.
+- **Hecho:** Tareas 1 a 6 y pasos 1 y 2 de la Tarea 7, en la rama `build-backtester`. Puntos de control A y B aprobados por Sergio.
+- **Siguiente:** Sergio escribe `/abrir-reserva`. La etiqueta `pre-holdout` marca el commit con el que se abre; cualquier commit posterior obliga a moverla.
+- **Dudas abiertas para Sergio:** ninguna.
