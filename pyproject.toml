@@ -1,0 +1,37 @@
+[project]
+name = "pairs-backtester"
+version = "0.1.0"
+description = "Walk-forward test of whether cointegration-based pair selection adds value after costs"
+authors = [
+    { name = "Sergio Cantero", email = "268385201+sergiocanteroo@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1.6",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "plotly>=7.2.0",
+    "pyarrow>=27.0.0",
+    "statsmodels>=0.15.0",
+    "yfinance>=1.9.0",
+]
+
+[project.scripts]
+pairs = "pairs_backtester.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]

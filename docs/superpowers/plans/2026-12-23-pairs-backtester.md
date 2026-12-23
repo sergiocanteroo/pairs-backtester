@@ -72,8 +72,8 @@ Si hay retraso, se recorta en este orden: comprobación automática en GitHub, g
 - `quality_report(raw: pd.DataFrame) -> dict`: claves `first_date`, `missing_days`, `stale_from`, `large_moves`
 - `fetch_prices(path: Path) -> pd.DataFrame`; `load_prices(path: Path) -> pd.DataFrame`; `file_hash(path: Path) -> str`
 
-- [ ] **Step 1:** Si no hay repositorio, `git init`. Crear el proyecto con `uv`, layout `src`, script `pairs = "pairs_backtester.cli:main"` y dependencias del Tech Stack. Primer commit con los archivos ya entregados, incluidos `.claude/` y `.gitignore`.
-- [ ] **Step 2: Tests que fallan**
+- [x] **Step 1:** Si no hay repositorio, `git init`. Crear el proyecto con `uv`, layout `src`, script `pairs = "pairs_backtester.cli:main"` y dependencias del Tech Stack. Primer commit con los archivos ya entregados, incluidos `.claude/` y `.gitignore`.
+- [x] **Step 2: Tests que fallan**
 
 ```python
 def test_universe():
@@ -107,9 +107,9 @@ def test_stale_ticker_is_reported():
     assert quality_report(raw)["stale_from"] == {"KO": "2020-01-03"}
 ```
 
-- [ ] **Step 3:** `uv run pytest` → FAIL por importación.
-- [ ] **Step 4:** Implementar. `validate_prices` ordena fechas, exige que sean únicas y rellena solo hacia delante. Una columna totalmente vacía cuenta como ausente. `fetch_prices` usa `yf.download(..., auto_adjust=True)`, valida antes de escribir y reintenta hasta 3 veces solo lo que falte. `end` de yfinance es exclusivo: pasar 2026-12-01. `large_moves` lista variaciones diarias de más del 50 %.
-- [ ] **Step 5:** `uv run pytest` → PASS; `uv run ruff check .` → sin avisos.
+- [x] **Step 3:** `uv run pytest` → FAIL por importación.
+- [x] **Step 4:** Implementar. `validate_prices` ordena fechas, exige que sean únicas y rellena solo hacia delante. Una columna totalmente vacía cuenta como ausente. `fetch_prices` usa `yf.download(..., auto_adjust=True)`, valida antes de escribir y reintenta hasta 3 veces solo lo que falte. `end` de yfinance es exclusivo: pasar 2026-12-01. `large_moves` lista variaciones diarias de más del 50 %.
+- [x] **Step 5:** `uv run pytest` → PASS; `uv run ruff check .` → sin avisos.
 - [ ] **Step 6:** Añadir en `cli.py` el comando `pairs fetch` y ejecutarlo una vez. Guarda `data/prices.parquet` y `results/data_quality.json`, con informe de calidad, huella y versión de yfinance. Si un ticker ya no existe, no sustituirlo por cuenta propia: llevarlo al punto de control.
 - [ ] **Step 7:** Commit `feat: add config and validated price data`.
 

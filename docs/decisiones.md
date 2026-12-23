@@ -1,0 +1,15 @@
+# Decisiones
+
+Dudas menores resueltas con lo más simple, y asuntos que decide Sergio.
+
+## Pendiente de Sergio
+- **BK (2026-12-23).** Yahoo ya no sirve `BK`: Bank of New York Mellon cotiza como `BNY` desde el 2026-05-21. Es la misma empresa y `BNY` trae la historia desde el 2008-06-02. Cambiar la lista del diseño requiere su aprobación. Hasta entonces, `pairs fetch` falla y no guarda nada.
+
+## Tarea 1
+- **Se guardan los precios sin rellenar.** `fetch_prices` valida y guarda los datos tal como llegan; `load_prices` valida y rellena hacia delante al leer. Así los huecos siguen siendo visibles.
+- **Reintentos:** una descarga inicial y hasta 3 reintentos, solo de lo que falte, con esperas de 2, 4 y 8 segundos.
+- **`missing_days`** cuenta huecos entre el primer y el último precio de cada acción. Lo que falta al final va en `stale_from`, y lo que falta al principio se ve en `first_date`.
+- **Fechas repetidas o precios nulos, negativos o infinitos** detienen la descarga; no se corrigen solos.
+- **La huella de la configuración** incluye también `SPY` y las fechas de descarga.
+- **Tests añadidos al plan:** reintentos, descarga vacía o parcial, orden de fechas y comando `pairs fetch`. Usan un Yahoo simulado, sin internet.
+- **Rama:** `main` contiene los archivos entregados; el código va en `build-backtester`.
